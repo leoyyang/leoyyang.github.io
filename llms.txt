@@ -1,0 +1,42 @@
+# Leo Y. Yang
+
+> Leo Y. Yang is a Research Assistant Professor in the Department of Accountancy, Economics and Finance at Hong Kong Baptist University. Research areas: Digital Political Economy, Labor Markets and Institutional Change, AI-Driven Empirical Infrastructure.
+
+Leo Y. Yang (杨阳) is a Research Assistant Professor in the Department of Accountancy, Economics and Finance, School of Business, Hong Kong Baptist University. Ph.D. in Political Science (with a Specialization in Computational Social Science), University of California, San Diego (2023). Faculty affiliate of Stanford Center on China's Economy and Institutions (SCCEI) and UC Institute on Global Conflict and Cooperation (IGCC).
+
+Contact: leoyang@hkbu.edu.hk
+CV: https://leoyang.ai/uploads/leo_yang_cv_20261114.pdf
+Chinese version of this site: https://leoyang.ai/zh/
+
+## Research
+
+- [Replication Certification at Publication: Checkable by Anyone, Anywhere, in Seconds, Forever](https://leoyang.ai/publication/replication_certification/): Gary King, Yiqing Xu, Leo Y. Yang. Working paper, 2026. We introduce replication certificates that connect deposited data and code to a recorded computational run. Signed, timestamped records let journals and future researchers check the evidence without repeating the full analysis each time.
+- [The Pulse Beneath the Job Title: Monthly Readings of Requirements and Tasks from 750 Million Chinese Job Ads](https://leoyang.ai/publication/job_ads_pulse/): Qin Chen, Ying Fang, Xiangyu Wang, Leo Yang. Working paper, 2026. Using 752.6 million Chinese job ads, we build separate catalogs of job requirements and tasks to track changes beneath occupational titles. This distinction changes how we measure credential demands and exposure to large language models.
+- [Interpretable Discriminative Text Representations via Agreement and Label Disentanglement](https://leoyang.ai/publication/interpretable_text/): Tong Wang, Yiqing Xu, Leo Yang Yang. Preprint · arXiv:2605.20693, 2026. We develop a method for discovering text features that independent readers can consistently identify and that do not simply restate the prediction target. Across ten classification tasks, agreement-tested features combine predictive performance with clearer, more auditable definitions.
+- [Outside the Magistrate's Shadow: Media Beyond Local Authority and Cadre Promotion in China](https://leoyang.ai/publication/mining_disaster/): Leo Yang. Journal of Comparative Economics, forthcoming, 2026. Why might public reporting matter for officials' careers when local failures are already documented in official records? Conditional on fatalities and other observed characteristics, greater non-local coverage is associated with less favorable career outcomes.
+- [Scaling Reproducibility: An AI-Assisted Workflow for Large-Scale Replication and Reanalysis](https://leoyang.ai/publication/ai_reproducibility/): Yiqing Xu, Leo Yang Yang. Preprint · arXiv:2602.16733v3, 2026. In the June 2026 preprint, ReproAI matched every assessed main-text regression coefficient in 193 of 254 studies (76.0%) with accessible data and executable code, out of 384 studies sampled.
+- [User Location Disclosure Fails to Deter Overseas Criticism but Amplifies Regional Divisions on Chinese Social Media](https://leoyang.ai/publication/building_wall/): Leo Yang, Yiqing Xu. Working paper, 2025. We study the rollout of location labels on Weibo. Disclosure did not deter overseas engagement, but it reduced domestic participation in discussions outside users’ home provinces and amplified regional discrimination.
+- [Biting the Hand That Teaches: Unraveling the Economic Impact of Banning Private Tutoring in China](https://leoyang.ai/publication/biting_hand/): Zibin Huang, Yinan Liu, Mingming Ma, Leo Yang. Journal of Comparative Economics, 2025. We estimate how China’s ban on for-profit academic tutoring affected job postings and firm entry and exit. The policy sharply contracted academic tutoring and also harmed untargeted arts and sports businesses connected through common ownership.
+- [Robot adoption and corporate pollution emissions: Evidence from China](https://leoyang.ai/publication/robot_emission/): Rui Xu, Hao Zhang, Minghui Han, Leo Yang Yang. Pacific-Basin Finance Journal, 2025. Using Chinese industrial firm data, we examine the relationship between robot adoption and pollution reduction. The findings point to productivity and financing channels, with differences across firms and regulatory environments.
+- [Bias and Trust in LLM-Driven Screening Automation: Experimental Insights from FinTech Lending](https://leoyang.ai/publication/ai_loan/): Xiqian Cai, Yurou Wang, Wenchao Xu, Leo Yang. Working paper, 2024. Experiments with two language models and 1,095 participants examine accuracy, gender bias, and trust in lending decisions. The results reveal different patterns of bias in humans and models, alongside uneven benefits from human–AI collaboration.
+- [Do winners spread more words? Factional competition and local media reports on corruption investigation in China](https://leoyang.ai/publication/media_factions/): Ji Yeon Hong, Leo Y. Yang. Political Science Research and Methods, 2024. Using Chinese newspaper coverage and elite networks, we examine how factional competition shapes reporting of negative political news. Officials connected to stronger national leaders tend to criticize weaker factions, with consequences for promotion and the concentration of power.
+- [From Visibility to Shadows: The Impact of Police Discretion on Prostitution in Response to Legal Changes](https://leoyang.ai/publication/prostitution/): Yutian An, Yingjie Fan, Xuancheng Qian, Leo Yang. Working paper, 2023. We examine how a change in criminal liability altered police enforcement of prostitution regulation. Administrative penalties and criminal judgments reveal a shift toward visible venues and the role of investigation quotas in shaping enforcement.
+- [Gaslighting: Comment Moderation on Chinese Social Media](https://leoyang.ai/publication/gaslighting/): Thomas Cao, Yiqing Xu, Leo Yang. Working paper, 2023. We study how government-affiliated Weibo accounts combine propaganda with comment moderation. High-frequency data and survey experiments examine the effects on engagement, remaining content, and beliefs about public opinion.
+
+Full list: https://leoyang.ai/publication/
+
+## Software and data
+
+- [ReproAI](https://reproai.org/): An author-facing AI plugin that helps you build a cleaner, more reproducible replication package before submission — so a journal's data editor can reproduce your results with less friction. Works with Claude Code and OpenAI Codex.
+- [Certify](https://certify.iq.harvard.edu/): Software that creates signed, timestamped records of a computational run, so authors, journals, and readers can check replication evidence without repeating the full analysis. Currently in public beta, with results temporarily stored on Demo Dataverse. Certification records what ran; it does not certify the scientific conclusions.
+- [China Gazetteer](https://cngazetteer.com/): The China Modern Gazetteer Full-Text Database: 3,000+ county gazetteers compiled since 1949, with full-text search, digitised and verified tables, and AI-powered meta-research to generate structured data at scale.
+- [Chinese Job Market Tracker](https://leoyang.ai/job-tracker/): Daily observations of job postings across major Chinese recruitment platforms. Explore trends and check the latest available data.
+
+## Profiles
+
+- https://scholar.google.com/citations?user=9TNC8YkAAAAJ
+- https://github.com/leoyyang
+- https://www.linkedin.com/in/leoyyang/
+- https://scholars.hkbu.edu.hk/en/persons/yang-leo-yang/
+- https://sccei.fsi.stanford.edu/people/leo-yang
+- https://www.ucigcc.org/people/leo-yang
