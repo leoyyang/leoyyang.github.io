@@ -1,0 +1,331 @@
+# Leo Y. Yang: research in full
+
+> Abstracts, key points and Q&A for every paper on https://leoyang.ai/. Short version: https://leoyang.ai/llms.txt
+
+## Replication Certification at Publication: Checkable by Anyone, Anywhere, in Seconds, Forever
+
+- Authors: Gary King, Yiqing Xu, Leo Y. Yang
+- Venue: Working paper, 2026
+- Page: https://leoyang.ai/publication/replication_certification/
+
+Abstract: Authors increasingly deposit replication datasets—the data and code behind publications—in archives, and journals increasingly require them to, under progressively onerous rules. But a deposit alone proves little, so authors keep paying: months for the journal’s reanalyses, years answering readers’ questions, and rancor as failed replications become accusations because no record establishes what actually ran. We introduce a replication certificate: a cryptographically signed record of the deposited files and logged output. It replaces the journal’s reanalyses with evidence anyone can check in seconds, which no one, including the archive, can backdate, and no one can fake without risking detection. Certification asks little of anyone and benefits everyone: The author deposits, then reruns the analysis once under a random seed the archive computes from the deposit’s hash and a blockchain block; the archive signs, timestamps (in that blockchain), and stores the record—confidential data included—without rerunning anything; the journal merely checks a website for the certificate; and anyone can check or replay any step decades later.
+
+Key points:
+- A replication certificate is a cryptographically signed record of the deposited files and the output logged when the analysis ran.
+- Anyone can check it in seconds. No one, including the archive, can backdate it, and no one can fake it without risking detection.
+- The author reruns the analysis once under a random seed that the archive computes from the deposit's hash and a blockchain block. The archive signs, timestamps and stores the record, confidential data included, without rerunning anything.
+- A journal only checks a website for the certificate, and anyone can check or replay any step decades later.
+
+Q&A:
+Q: What is a replication certificate?
+A: A cryptographically signed record that links a specific set of deposited files to the output recorded during a run, so readers can check that record without rerunning the full analysis.
+Q: What does the certificate not show?
+A: It does not establish that the research design is valid or that the scientific conclusions follow.
+Q: What does a journal have to do?
+A: Check a website for the certificate. The journal no longer needs to rerun the analysis itself.
+Q: Can I use it now?
+A: Certify, the software that implements certification, is available in public beta at certify.iq.harvard.edu.
+
+## The Pulse Beneath the Job Title: Monthly Readings of Requirements and Tasks from 750 Million Chinese Job Ads
+
+- Authors: Qin Chen, Ying Fang, Xiangyu Wang, Leo Yang
+- Venue: Working paper, 2026
+- Page: https://leoyang.ai/publication/job_ads_pulse/
+
+Abstract: How do we define an occupation? By its job title? An accountant at a small trading company keeps the books; at a listed firm the same title demands a certified-accountant licence, and the week goes to the reports that regulators and the board read. Same title, different bar, different work. What defines an occupation is who it lets in and what it asks them to do. In a rapidly changing labor market, tracking those requirements and tasks is how to take the market's pulse. Yet no instrument reads both at the speed they change. Official occupational directories like O*NET report one national average per occupation, updated every few years. Job postings are timely but unstructured. Research built on them works from job titles plus proprietary skill keywords, which blur what is asked of a candidate into what a candidate is asked to do. The blur matters, because rising requirements and changing tasks are different events with different causes. We separate them. From 752.6 million job ads posted on China's five leading recruitment platforms between 2022 and 2026, we extract the phrases employers write, unify those that name the same thing, and validate the mapping from text back to entry. By doing so we construct two catalogs, 20,721 requirements a candidate must meet and 44,479 tasks the hire will do. With the entries standardized, we annotate them further. Each task, for example, carries a score for how far a language model could absorb it. Matched back onto every ad, the catalogs read the market month by month. Two examples show what the layer beneath the job title buys. First, the occupational registry records one accountant where the ads record a staircase, the junior certificate at the bottom of the wage range and the intermediate one at the top. Second, counting occupations says the work most exposed to language models is disappearing, and counting tasks says far less of it is. The tasks outlive the jobs that carried them, and the door into the better-paid ones demands the harder certificate.
+
+Key points:
+- From 752.6 million job ads posted on China's five leading recruitment platforms between 2022 and 2026, the study builds two separate catalogs: 20,721 requirements a candidate must meet and 44,479 tasks the hire will do.
+- Keeping requirements and tasks apart matters, because rising requirements and changing tasks are different events with different causes.
+- Matched back to every ad, the catalogs read the market month by month. Each task also carries a score for how far a language model could absorb it.
+- Where the official registry records one accountant occupation, the ads show a staircase: the junior certificate at the bottom of the wage range and the intermediate one at the top.
+- Counting occupations suggests the work most exposed to language models is disappearing. Counting tasks suggests far less of it is.
+
+Q&A:
+Q: Why not define occupations by job title?
+A: The same title can carry different requirements and different work. An accountant at a small trading company keeps the books, while one at a listed firm may need a certified-accountant licence and spends the week on reports for regulators and the board.
+Q: What data does the study use?
+A: 752.6 million job ads posted on China's five leading recruitment platforms between 2022 and 2026.
+Q: What do the measures capture?
+A: What employers advertise. They are not direct observations of hiring, of time spent on tasks, or of firms' adoption of AI.
+Q: What does the study say about exposure to language models?
+A: Counting occupations suggests the most exposed work is disappearing, but counting tasks suggests far less of it is. The tasks outlive the jobs that carried them.
+
+## Interpretable Discriminative Text Representations via Agreement and Label Disentanglement
+
+- Authors: Tong Wang, Yiqing Xu, Leo Yang Yang
+- Venue: Preprint · arXiv:2605.20693, 2026
+- DOI: https://doi.org/10.48550/arXiv.2605.20693
+- Page: https://leoyang.ai/publication/interpretable_text/
+
+Abstract: Interpretable text representations should expose coordinates that are not only predictive, but also meaningful enough for independent auditors to apply. Existing discriminative representations often use anonymous embedding directions, while concept-bottleneck and LLM-assisted methods attach natural-language names to features without ensuring that those definitions are reproducible or distinct from the target label. We propose an operational criterion for interpretable discriminative text representations: each coordinate should satisfy conceptual clarity, measured by chance-adjusted agreement between independent annotators applying the feature definition, and label disentanglement, meaning the feature should not merely paraphrase the prediction target. We instantiate this criterion in LLM-assisted Feature Discovery (LFD), an iterative method that proposes lexical and semantic features from contrastive outcome-opposed text pairs, screens candidates using cross-LLM Cohen's κ, and selects features by residual held-out predictive gain. A stylized analysis connects the κ screen to a per-feature annotation-noise bound, formalizing agreement as a reliability check. Across ten text-classification tasks spanning seven corpora, LFD matches the predictive performance of a strong text bottleneck baseline while producing substantially clearer and less label-entangled features. Human audits with 232 raters show that LFD features achieve higher human--human and human--LLM agreement than baseline concepts, and raters consistently judge them as less label-leaking. These results suggest that agreement-tested, label-disentangled coordinates provide a practical auditability standard for interpretable text classification.
+
+Key points:
+- The paper sets a standard for interpretable text features: independent annotators should apply each feature consistently, and the feature should not just restate the label being predicted.
+- It introduces LLM-assisted Feature Discovery (LFD), which proposes features from pairs of texts with opposite outcomes, screens them by agreement between different LLMs (Cohen's kappa), and keeps those that add held-out predictive power.
+- Across ten text-classification tasks on seven corpora, LFD matches the predictive performance of a strong text-bottleneck baseline, with clearer and less label-entangled features.
+- In audits with 232 human raters, LFD features achieved higher human-human and human-LLM agreement than baseline concepts, and raters judged them less label-leaking.
+
+Q&A:
+Q: What problem does the paper address?
+A: Many interpretable text methods give features natural-language names without checking that others can apply those definitions consistently, or that the features are distinct from the target label.
+Q: What is LFD?
+A: LLM-assisted Feature Discovery: an iterative method that proposes lexical and semantic features from contrastive, outcome-opposed text pairs, screens candidates by cross-LLM Cohen's kappa, and selects features by their residual held-out predictive gain.
+Q: Does interpretability cost predictive accuracy?
+A: Not in these tests. Across ten tasks, LFD matched the predictive performance of a strong text-bottleneck baseline.
+
+## Outside the Magistrate's Shadow: Media Beyond Local Authority and Cadre Promotion in China
+
+- Authors: Leo Yang
+- Venue: Journal of Comparative Economics, forthcoming, 2026
+- Page: https://leoyang.ai/publication/mining_disaster/
+
+Abstract: Why might public reporting matter for officials' careers when local failures are already documented in official records? This paper examines this question in China, where provincial authorities oversee the local press and appoint prefecture leaders. I link official coal-mine accident records, newspaper reports, and prefecture party secretaries' career histories for 2003–2012. The records provide a common measure of accident severity and include accidents without matched reporting. Conditional on fatalities and other observed characteristics, greater non-local coverage is associated with less favorable career outcomes. I interpret this relationship through the incentives of provincial leaders, who evaluate local officials while facing scrutiny of their own response to failures. Publicity may therefore alter their personnel incentives even when official information is available. The paper extends research on selective accountability by connecting provincial news supervision to routine career decisions across failures with and without matched newspaper coverage.
+
+Key points:
+- The paper links official coal-mine accident records, newspaper reports and the career histories of prefecture party secretaries in China for 2003 to 2012.
+- Conditional on fatalities and other observed characteristics, greater coverage by non-local media is associated with less favorable career outcomes.
+- The paper interprets this through the incentives of provincial leaders, who evaluate local officials while facing scrutiny of their own response to failures.
+- Publicity may therefore change personnel incentives even when the failure is already in official records.
+
+Q&A:
+Q: Why would news coverage matter if accidents are already in official records?
+A: Provincial authorities oversee the local press and appoint prefecture leaders, and they also face scrutiny of their own response to failures. Publicity may therefore change their personnel decisions even when official information is available.
+Q: What does the paper find?
+A: Conditional on fatalities and other observed characteristics, greater non-local coverage of coal-mine accidents is associated with less favorable career outcomes for prefecture party secretaries.
+Q: What data does it use?
+A: Official coal-mine accident records, newspaper reports, and prefecture party secretaries' career histories for 2003 to 2012. The records include accidents without matched newspaper coverage.
+
+## Scaling Reproducibility: An AI-Assisted Workflow for Large-Scale Replication and Reanalysis
+
+- Authors: Yiqing Xu, Leo Yang Yang
+- Venue: Preprint · arXiv:2602.16733v3, 2026
+- DOI: https://doi.org/10.48550/arXiv.2602.16733
+- Page: https://leoyang.ai/publication/ai_reproducibility/
+
+Abstract: ReproAI retrieves replication materials, reconstructs software environments, runs the original code, and compares the resulting regression point estimates with those in the paper. In a stratified sample of 384 studies from three political science journals, 254 had accessible data and executable code. In 193 of those 254 studies (76.0%), every assessed main-text regression coefficient matched at the precision shown in the paper. The check does not cover all research outputs or establish that the scientific conclusions are correct. These results refer to the June 2026 preprint (v3).
+
+Key points:
+- ReproAI retrieves replication materials, rebuilds the software environment, runs the original code, and compares the resulting regression estimates with those reported in the paper.
+- In a stratified sample of 384 studies from three political science journals, 254 had accessible data and executable code.
+- In 193 of those 254 studies (76.0%), every assessed main-text regression coefficient matched at the precision shown in the paper.
+- The check compares regression point estimates. It does not cover every research output, and it does not establish that a study's conclusions are correct.
+
+Q&A:
+Q: What is ReproAI?
+A: An AI-assisted workflow for large-scale replication. It retrieves replication materials, reconstructs the software environment, runs the original code, and compares the regression point estimates with those in the paper.
+Q: How many studies reproduced?
+A: Of 384 sampled studies, 254 had accessible data and executable code. In 193 of those 254 (76.0%), every assessed main-text regression coefficient matched the published value at the precision shown in the paper.
+Q: Does a match mean a study's conclusions are right?
+A: No. The check covers regression point estimates. It does not cover all research outputs or establish that the scientific conclusions are correct.
+Q: Which version of the paper do these numbers come from?
+A: The June 2026 preprint, arXiv:2602.16733, version 3.
+
+## User Location Disclosure Fails to Deter Overseas Criticism but Amplifies Regional Divisions on Chinese Social Media
+
+- Authors: Leo Yang, Yiqing Xu
+- Venue: Working paper, 2025
+- Page: https://leoyang.ai/publication/building_wall/
+
+Abstract: We examine the behavioral impact of a user location disclosure policy implemented on Sina Weibo, China's largest microblogging platform, using a high-frequency, real-time dataset of uncensored user engagement with 165 leading government and media accounts. Leveraging a natural experiment result from the platform's sudden rollout of location tagging on April 28, 2022, we compare millions of time-stamped observations of user behavior in the comment sections of these accounts before and after the policy change. Although the policy appeared intended to deter overseas users from spreading information deemed harmful by the regime, we find no reduction in their engagement. Instead, the policy sharply reduced domestic users' willingness to comment on posts about local issues outside their own provinces. This effect was especially pronounced among out-of-province commenters and disproportionately curtailed criticisms. Using large language models, we further show that location disclosure triggered a rise in regionally discriminatory replies, which in turn heightened the perceived risk of cross-provincial engagement and reshaped the norms of online participation. Our findings suggest that authoritarian regimes can reinforce censorship not only through top-down control, but by mobilizing social cleavages, here, regional divisions, to suppress dissent and fragment public discourse.
+
+Key points:
+- On April 28, 2022, Sina Weibo suddenly began showing users' locations. The study compares millions of time-stamped comments on 165 leading government and media accounts before and after the change.
+- Overseas users, whom the policy appeared intended to deter, did not engage any less.
+- Domestic users became much less willing to comment on local issues outside their own province. The drop was largest among out-of-province commenters and for critical comments.
+- Using large language models, the study shows that location disclosure triggered more regionally discriminatory replies, which raised the perceived risk of commenting across provinces.
+
+Q&A:
+Q: What changed on Weibo?
+A: On April 28, 2022, Sina Weibo, China's largest microblogging platform, began displaying the location of users who post and comment.
+Q: Did location labels reduce overseas criticism?
+A: No. The study finds no reduction in overseas users' engagement.
+Q: Whose behavior did change?
+A: Domestic users commented much less on local issues in other provinces, especially out-of-province commenters, and criticism was curtailed the most.
+Q: Why does this matter?
+A: The findings suggest that authoritarian regimes can reinforce censorship not only through top-down control, but also by mobilizing social divisions, here regional ones, to suppress dissent and fragment public discourse.
+
+## Biting the Hand That Teaches: Unraveling the Economic Impact of Banning Private Tutoring in China
+
+- Authors: Zibin Huang, Yinan Liu, Mingming Ma, Leo Yang
+- Venue: Journal of Comparative Economics, 2025
+- DOI: https://doi.org/10.1016/j.jce.2025.07.002
+- Page: https://leoyang.ai/publication/biting_hand/
+
+Abstract: Shadow education in China is a significant social issue and a leading factor in exacerbating education inequality that fosters over-competition. In July 2021, the Chinese government implemented the Double Reduction Policy, which banned for-profit academic private tutoring. We estimate the economic consequences of this policy on the education industry in China by employing two novel datasets containing online job postings and firm registration information. We find that within four months after the policy implementation, online job postings for tutoring-related firms decreased by 89%, tutoring-related firm entry decreased by 50\%, and their exits tripled. Cities with 10,000 (2%) more children lost 50 (3.7%) more education-related job opportunities, experienced 0.3 (5.9%) fewer firm entries, and 0.1 (1.3%) more firm exits per month. Surprisingly, not only academic tutoring firms were impacted, but also untargeted businesses involving in arts and sports tutoring were also heavily struck, although they were encouraged by the policy to promote children's non-academic ability. This negative spillover can be partly explained by the interconnected ownership structure among academic and non-academic tutoring firms. Back-of-the-envelope calculations show that this policy led to 3 million job losses in four months and at least 11 billion RMB Value Added Tax losses in 18 months nationally.
+
+Key points:
+- Within four months of China's July 2021 Double Reduction Policy, which banned for-profit academic tutoring, online job postings by tutoring-related firms fell 89%, new tutoring-related firms fell 50%, and firm exits tripled.
+- Cities with 10,000 (2%) more children lost 50 (3.7%) more education-related job openings, and saw 0.3 (5.9%) fewer firm entries and 0.1 (1.3%) more firm exits per month.
+- Arts and sports tutoring businesses, which the policy did not target and in fact encouraged, were also hit hard. The paper links this partly to shared ownership between academic and non-academic tutoring firms.
+- Back-of-the-envelope calculations put the national cost at 3 million jobs lost in four months and at least 11 billion RMB of value-added tax lost in 18 months.
+
+Q&A:
+Q: What policy does the paper study?
+A: China's Double Reduction Policy, introduced in July 2021, which banned for-profit academic private tutoring.
+Q: What data does it use?
+A: Two new datasets: online job postings and firm registration records.
+Q: Did the ban affect businesses it did not target?
+A: Yes. Arts and sports tutoring businesses were also heavily affected, even though the policy encouraged non-academic activities. The paper explains this partly by ownership ties between academic and non-academic tutoring firms.
+Q: How large were the losses?
+A: Back-of-the-envelope calculations suggest 3 million jobs lost within four months and at least 11 billion RMB of value-added tax lost over 18 months nationwide.
+
+## Robot adoption and corporate pollution emissions: Evidence from China
+
+- Authors: Rui Xu, Hao Zhang, Minghui Han, Leo Yang Yang
+- Venue: Pacific-Basin Finance Journal, 2025
+- DOI: https://doi.org/10.1016/j.pacfin.2024.102647
+- Page: https://leoyang.ai/publication/robot_emission/
+
+Abstract: This study examines whether and how industrial robot adoption affects corporate pollution emissions. Using a sample of 163,301 firm-year observations from the Chinese industrial enterprises for the period 2004–2014, we find that firm's robot adoption is positively related to pollution emissions reduction. Further mechanism tests show that the adoption of robots in production can improve a firm's productivity and alleviate a firm's financial constraint, thereby increasing the firm's pollution emissions reduction. In addition, we find that the above-mentioned effect of robot adoption on a firm's pollution emissions reduction is more pronounced for firms headquartered in regions with strong environmental regulations, firms that are high efficiency of pollution treatment and high technology-intensive, firms that have gone public and state-owned enterprises. Altogether, this study provides the first micro evidence on the relationship between robot adoption and corporate pollution emissions, providing significant implications for the world's sustainable development.
+
+Key points:
+- Using 163,301 firm-year observations from Chinese industrial enterprises for 2004 to 2014, the study finds that robot adoption is positively related to reductions in pollution emissions.
+- Mechanism tests suggest robots raise productivity and ease financial constraints, which increases emission reductions.
+- The effect is stronger for firms in regions with strong environmental regulation, firms with efficient pollution treatment, technology-intensive firms, listed firms and state-owned enterprises.
+
+Q&A:
+Q: Is robot adoption linked to lower pollution?
+A: In this sample of Chinese industrial firms, robot adoption is positively related to reductions in pollution emissions.
+Q: Through what channels?
+A: Mechanism tests point to higher productivity and relaxed financial constraints.
+Q: Which firms show the strongest effect?
+A: Firms headquartered in regions with strong environmental regulation, firms with efficient pollution treatment, technology-intensive firms, listed firms and state-owned enterprises.
+
+## Bias and Trust in LLM-Driven Screening Automation: Experimental Insights from FinTech Lending
+
+- Authors: Xiqian Cai, Yurou Wang, Wenchao Xu, Leo Yang
+- Venue: Working paper, 2024
+- Page: https://leoyang.ai/publication/ai_loan/
+
+Abstract: The rapid advancement of artificial intelligence (AI) has led to its widespread application across various domains, including financial technology (FinTech). However, public skepticism persists due to concerns over the unpredictability and biases of AI-powered systems. Through experiments involving two LLMs (GPT-4 and Claude 3 Opus) and 1,095 human participants across 12 task sets, we investigated biases in large language models (LLMs) when making default judgments in peer-to-peer lending within the FinTech sector and examine decision-making performance and trust dynamics in human-machine collaboration. Our results indicate that LLMs consistently outperform humans in judgment accuracy—even without prior training on Chinese-language data and when processing unstructured information—highlighting their potential efficacy in FinTech applications. Both LLMs and human participants exhibit different bias structure, a mixing of elements of taste-based and statistical discrimination. Notably, LLMs exhibit a stronger tendency to lower the threshold for loan approvals for women, while imposing stricter loan terms on them, such as reduced lending amounts and higher interest rates. In collaborative settings, inputs from GPT-4 enhance human judgment accuracy, but providing human input does not improve the performance of either humans or LLMs. Participants exhibit significant algorithm aversion, which diminishes as the complexity or stakes of the lending situation increase. Additionally, women show a more pronounced algorithm aversion than men, although this difference lessens with higher complexity or lending stakes. These findings underscore the nuanced interplay between AI and human decision-making in FinTech lending and beyond, emphasizing the need for careful integration of AI systems to mitigate biases and improve lending outcomes.
+
+Key points:
+- In judgments about loan default on a peer-to-peer lending platform, GPT-4 and Claude 3 Opus were consistently more accurate than human participants, even without training on Chinese-language data and when the information was unstructured.
+- Both the models and the people showed bias, but the structure of their bias differed, mixing elements of taste-based and statistical discrimination.
+- The models were more willing to approve loans to women, while setting stricter terms for them, such as smaller loans and higher interest rates.
+- Input from GPT-4 made human judgments more accurate, but human input did not improve the accuracy of either the people or the models.
+- Participants showed algorithm aversion, which weakened as lending decisions became more complex or higher stakes. Women showed stronger aversion than men, though the gap narrowed as complexity and stakes rose.
+
+Q&A:
+Q: What did the study test?
+A: Whether large language models can judge default risk in peer-to-peer lending, what biases they show, and how people and models perform and trust each other when they decide together. The experiments involved GPT-4, Claude 3 Opus and 1,095 human participants across 12 task sets.
+Q: Were the language models more accurate than people?
+A: Yes. In these experiments both models consistently outperformed the human participants in judgment accuracy.
+Q: Did the models treat women and men differently?
+A: Yes. The models tended to lower the threshold for approving loans to women, while imposing stricter loan terms on them, such as reduced lending amounts and higher interest rates.
+Q: Does working with AI help human decision-makers?
+A: Input from GPT-4 improved human accuracy. Adding human input did not improve the performance of either the people or the models.
+
+## Do winners spread more words? Factional competition and local media reports on corruption investigation in China
+
+- Authors: Ji Yeon Hong, Leo Y. Yang
+- Venue: Political Science Research and Methods, 2024
+- DOI: https://doi.org/10.1017/psrm.2022.35
+- Page: https://leoyang.ai/publication/media_factions/
+
+Abstract: This paper explores how factional competition shapes local media's coverage of negative political news. Employing news reports that appeared in Chinese national and local newspapers (2000–2014) coupled with data on the networks of elites, we find that local bureaucrats connected to strong national leaders tend to criticize members of weaker factions in politically damaging news reports. These adverse reports indeed harm the promotion prospects of the province leaders reported on in the articles, weakening the already weak factions and expanding the relative power of the strong factions. Our findings suggest that the loyalty-based competitive behaviors of political elites further tilt an already uneven playing field across political factions and facilitate power concentration in China.
+
+Key points:
+- Using reports in Chinese national and local newspapers from 2000 to 2014 together with data on elite networks, the paper studies how factional competition shapes local coverage of negative political news.
+- Local bureaucrats connected to strong national leaders tend to criticize members of weaker factions in politically damaging reports.
+- These reports harm the promotion prospects of the provincial leaders they cover, further weakening already weak factions.
+- Loyalty-based competition among elites tilts an already uneven playing field and helps concentrate power in China.
+
+Q&A:
+Q: Who publishes damaging political news in China's local press?
+A: The paper finds that local bureaucrats connected to strong national leaders tend to criticize members of weaker factions.
+Q: Do these reports have consequences?
+A: Yes. They harm the promotion prospects of the provincial leaders who are reported on.
+Q: What data does the paper use?
+A: News reports in Chinese national and local newspapers from 2000 to 2014, combined with data on the networks of political elites.
+
+## From Visibility to Shadows: The Impact of Police Discretion on Prostitution in Response to Legal Changes
+
+- Authors: Yutian An, Yingjie Fan, Xuancheng Qian, Leo Yang
+- Venue: Working paper, 2023
+- Page: https://leoyang.ai/publication/prostitution/
+
+Abstract: Criminal law is typically seen as the domain of judges and prosecutors, yet police officers often act as de facto policymakers through their enforcement discretion. This paper explores the impact of police discretion on prostitution regulation in China, following a 2017 judicial interpretation that lowered the threshold for prosecuting pimps. Using novel datasets of over 110,000 administrative penalties and 3,300 criminal judgments related to prostitution, we find that heightened criminal liability for pimps has led to intensified police crackdowns in visible venues such as clubhouses, massage parlors, and karaoke bars. This enforcement shift was driven by police incentives to meet criminal investigation quotas, now facilitated by the eased criteria for accumulating evidence against pimps, which disproportionately affected prostitution in "visible" locations and pushed prostitution activities underground in the long run. Overall, these findings highlight the significance of grassroots police incentives in delivering policy objectives and shaping regulatory outcomes.
+
+Key points:
+- A 2017 judicial interpretation in China lowered the threshold for prosecuting pimps.
+- Using over 110,000 administrative penalties and 3,300 criminal judgments, the paper finds that police then intensified crackdowns in visible venues such as clubhouses, massage parlors and karaoke bars.
+- The shift was driven by police incentives to meet criminal investigation quotas, made easier by the eased criteria for gathering evidence against pimps.
+- In the long run, the crackdowns pushed prostitution underground.
+
+Q&A:
+Q: What legal change does the paper study?
+A: A 2017 judicial interpretation in China that lowered the threshold for prosecuting pimps.
+Q: How did policing change?
+A: Police intensified crackdowns in visible venues such as clubhouses, massage parlors and karaoke bars.
+Q: Why did enforcement shift that way?
+A: Police had incentives to meet criminal investigation quotas. The eased criteria for accumulating evidence against pimps made those quotas easier to meet, and the effect fell hardest on prostitution in visible venues.
+Q: What is the broader lesson?
+A: Police act as de facto policymakers through their enforcement discretion, so grassroots police incentives shape how policies are delivered and what regulation achieves.
+
+## Gaslighting: Comment Moderation on Chinese Social Media
+
+- Authors: Thomas Cao, Yiqing Xu, Leo Yang
+- Venue: Working paper, 2023
+- Page: https://leoyang.ai/publication/gaslighting/
+
+Abstract: In this study, we examine the moderation of comment sections by government-affiliated accounts on Sina Weibo, a popular social media platform in China. While previous research has examined the separate strategies of censorship and propaganda used by authoritarian regimes to control information, our work aims to bridge the gap by examining the intersection of these two tactics in China. Specifically, we focus on how government-affiliated accounts use propaganda content and censor undesirable comments under their posts. We utilize a unique, high-frequency dataset and conduct two survey experiments to answer three research questions. First, why and when government-affiliated accounts choose to moderate their comment sections? Second, what are the causal effects of comment section censorship on remaining content and user engagement. Third, how does comment section moderation influence public opinion by altering second-order beliefs.
+
+Key points:
+- The paper studies how government-affiliated accounts on Sina Weibo combine propaganda posts with censorship of the comments under them.
+- It brings together two strategies that earlier research mostly studied separately: censorship and propaganda.
+- It uses a high-frequency dataset and two survey experiments.
+- It asks when these accounts moderate comments, how moderation changes the remaining comments and user engagement, and how it shifts people's beliefs about what others think.
+
+Q&A:
+Q: What does comment moderation mean here?
+A: Government-affiliated accounts on Weibo censoring undesirable comments under their own posts, alongside the propaganda content they publish.
+Q: What questions does the paper ask?
+A: Why and when these accounts moderate their comment sections; what causal effect comment censorship has on the remaining content and on user engagement; and how moderation influences public opinion by altering second-order beliefs, that is, beliefs about what other people think.
+Q: What evidence does it use?
+A: A unique high-frequency dataset and two survey experiments.
+
+## From Hu to Xi: A Corpus-Based Approach to Understanding Policy Diffusion in China
+
+- Authors: Dora Hu, Weiyi Shi, Young Y. Yang, Yin Yuan, Lei Guang, Jiying Jiang, Leo Yang
+- Venue: Work in Progress, 2021
+- Page: https://leoyang.ai/publication/policy_diffusion/
+
+Abstract: From "Smart City" to "Belt and Road," how do policy initiatives diffuse across the Chinese bureaucracy? Have these patterns of diffusion changed as China moved from Hu's collective leadership to Xi's more personalist and centralized control? In this paper, we adopt a corpus-based approach to describing China's policy diffusion process, expanding on previous research that predominantly rely on case studies in a specific policy area or certain localities to understand policymaking. Analyzing a large corpus of central and local policy documents published by the Chinese government between 2006 and 2017, we identify a typology of three main patterns, top-down (central policy signal predates local diffusion), bottom-up (local diffusion predates central signal and is unperturbed by later central signals), and hybrid (limited local diffusion is significantly augmented by central signal). We find that truly bottom-up diffusion is quite rare in Hu's or Xi's administration. Under Xi, however, top-down surpassed hybrid as the dominant mode of diffusion. These findings suggest that Xi’s politics has had a substantive impact on policy diffusion in China, resulting in more initiatives that are formulated entirely from the top. Our corpus-based approach and data also suggest a new methodological avenue for studying China's policymaking process.
+
+Key points:
+- Using a large corpus of central and local Chinese policy documents published between 2006 and 2017, the project describes how policy initiatives spread through the bureaucracy.
+- It identifies three patterns of diffusion: top-down, bottom-up and hybrid.
+- Truly bottom-up diffusion is rare under both Hu and Xi.
+- Under Xi, top-down diffusion surpassed hybrid diffusion as the dominant mode.
+
+Q&A:
+Q: What are the three diffusion patterns?
+A: Top-down, where a central policy signal comes before local diffusion; bottom-up, where local diffusion comes first and is not changed by later central signals; and hybrid, where limited local diffusion is greatly boosted by a central signal.
+Q: How did policy diffusion change from Hu to Xi?
+A: Bottom-up diffusion was rare under both leaders. Under Xi, top-down diffusion became the dominant mode, which suggests more initiatives are formulated entirely from the top.
+Q: Why use a document corpus?
+A: Earlier research relied mostly on case studies of a specific policy area or locality. A corpus of central and local policy documents describes diffusion more broadly and offers a new way to study policymaking in China.
+
+## The Consumption of China’s E-Commerce: Evidence from JD’s Festival Sales
+
+- Authors: Wei Tian, Miaojie Yu, Leo Yang
+- Venue: Mandel and Haughwout - Handbook of U.S. Consumer Economics, 2018
+- Page: https://leoyang.ai/publication/consumption_of_china/
+
+Abstract: We have systematically explored the patterns, trends, and main characteristics of China's e-commerce by relying on data on JingDong's online sales. One of the most interesting findings is that China's online consumer spending is positively correlated with regional income. In addition, people's online consumer spending behavior exhibits regional heterogeneity and age cohort heterogeneity. People in the east region exhibit the strongest online consumer spending capacity. Finally, the most popular products sold online at JD are cell phones, followed by food and beverages, makeup and cosmetics, digital products, and lifestyle and travel goods.
+
+Key points:
+- Using online sales data from JD (JingDong), the chapter documents the patterns, trends and main features of China's e-commerce.
+- Online consumer spending rises with regional income.
+- Spending differs across regions and age cohorts, and consumers in the eastern region spend the most online.
+- The best-selling products on JD are cell phones, followed by food and beverages, makeup and cosmetics, digital products, and lifestyle and travel goods.
+
+Q&A:
+Q: What data does the chapter use?
+A: Online sales data from JD (JingDong), including its festival sales.
+Q: Where in China do people spend the most online?
+A: Consumers in the eastern region show the strongest online spending capacity.
+Q: What sells best on JD?
+A: Cell phones, followed by food and beverages, makeup and cosmetics, digital products, and lifestyle and travel goods.

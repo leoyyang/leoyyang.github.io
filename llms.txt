@@ -24,6 +24,7 @@ Chinese version of this site: https://leoyang.ai/zh/
 - [Gaslighting: Comment Moderation on Chinese Social Media](https://leoyang.ai/publication/gaslighting/): Thomas Cao, Yiqing Xu, Leo Yang. Working paper, 2023. We study how government-affiliated Weibo accounts combine propaganda with comment moderation. High-frequency data and survey experiments examine the effects on engagement, remaining content, and beliefs about public opinion.
 
 Full list: https://leoyang.ai/publication/
+Abstracts, key points and Q&A for every paper: https://leoyang.ai/llms-full.txt
 
 ## Software and data
 
