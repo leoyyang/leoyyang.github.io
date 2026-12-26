@@ -1,0 +1,20 @@
+{
+  "aggregate_sha256": "b5681ffcd444bee066868ad8d5fec4de110fd783ad57e2473d1b087dd66d5d67",
+  "aggregate": {
+    "complete": true,
+    "counts": {
+      "58": 119367,
+      "boss": 0,
+      "liepin": 65418,
+      "qcwy": 13903,
+      "zl": 120342
+    },
+    "generated_at": "2026-12-26T16:15:06.409970+00:00",
+    "method": "stored-records-by-crawl-time-v1",
+    "period_end": "2026-12-27T00:00:00+08:00",
+    "period_start": "2026-12-26T00:00:00+08:00",
+    "report_date": "2026-12-26",
+    "schema_version": 1,
+    "timezone": "Asia/Shanghai"
+  }
+}
