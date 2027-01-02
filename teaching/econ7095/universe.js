@@ -2257,7 +2257,8 @@ function fly(t,ms=560){
 }
 // Phones use a direct index so the labels of a dense chapter do not cover
 // adjacent constellations. Reserve the same space for every chapter.
-function indexed(){return !preview&&wide&&mobile&&H>540}
+function sideIndex(){return !preview&&wide&&H<=540&&W>=500}
+function indexed(){return (!preview&&wide&&mobile&&H>540)||sideIndex()}
 function conceptIndex(){
  const list=$('concept-index')
  list.hidden=!indexed()||!active||!!selected
@@ -2268,6 +2269,7 @@ function conceptIndex(){
  }).join('')
  for(const item of list.children)item.title=point(+item.dataset.k)
  list.setAttribute('aria-label',words('Concepts in this module','本章知识点'))
+ list.dataset.chapter=pad(active)+'  '+words(names[active],mod(active).cn)
  list.classList.toggle('in-step',!!segment)
 }
 function boundaries(){
@@ -2276,6 +2278,10 @@ function boundaries(){
  if(!preview&&H>540&&!selected){
   bottomY=Math.min(bottomY,$('guide').getBoundingClientRect().top-8)
   if(indexed())bottomY-=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--index-height'))
+ }
+ if(sideIndex()&&!selected){
+  cx=(W-Math.min(W*.29,246))*.5
+  $('concept-index').style.setProperty('--index-top',topY+'px')
  }
  cy=(topY+bottomY)*.5
  scale=Math.max(.05,Math.min(W/1480,(bottomY-topY)/675))
@@ -2299,6 +2305,7 @@ function fit(quick=false,reset=false){
  if(!preview&&mobile&&!wide)spanX=Math.max(120,w-115)
  if(wide&&mobile&&!preview){spanX=w*.69;spanY=h*.86}
  if(wide&&preview){spanX=W*.82;spanY=h*.73}
+ if(sideIndex()&&!selected){spanX=cx*1.69;spanY=h*.86}
  if(selected&&wide)spanY=h*.72
  let s=Math.max(.05,Math.min(spanX/Math.max(60,right-left),spanY/Math.max(60,bottom-up)))
  if(segment&&!wide&&!selected){
@@ -2453,7 +2460,7 @@ function drawStar(p,time,alpha,lit,power){
  g.globalAlpha=alpha
  circle(x,y,r+(preview?.7:1.25),paper);circle(x,y,r,color)
  if(indexed()&&active===mi(p.k)&&!selected){
-  const n=H<720?6.75:8
+  const n=H<360?5.9:H<720?6.75:8
   g.globalAlpha=Math.max(.62,alpha);circle(x,y,n+.9,paper);circle(x,y,n,color)
   g.fillStyle=dark?'#101624':'#ffffff';g.textAlign='center';g.textBaseline='middle'
   g.font='700 '+(H<720?9.4:10.6)+'px Manrope,sans-serif';g.fillText(p.k%10,x,y+.3)
@@ -2540,7 +2547,7 @@ function drawLabels(focus,neighbours,opacity){
  const occupied=[],maxX=W-8
  const blocked=(l,t,r,b)=>occupied.some(q=>l<q[2]&&r>q[0]&&t<q[3]&&b>q[1])
  const avoid=el=>{const r=el.getBoundingClientRect();if(r.width)occupied.push([r.left-6,r.top-5,r.right+6,r.bottom+5])}
- if(!preview){avoid($('tools'));if(selected)avoid($('card'))}
+ if(!preview){avoid($('tools'));if(selected)avoid($('card'));else if(sideIndex())avoid($('concept-index'))}
  const current=active?mod(active).points:[]
  // Keep the instructor's labels easy to distinguish from the reference numbers.
  for(const p of visiblePoints){

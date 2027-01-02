@@ -107,3 +107,26 @@ h1{max-width:100%;font-size:clamp(21px,5.4vw,29px);margin:13px 0 5px}#sub{font-s
 @media(min-width:761px) and (max-width:1150px){#sub span:not(:only-child){font-size:11.5px}#sub strong{white-space:normal}}
 @media(max-width:760px) and (orientation:portrait){#tools{top:42%}}
 @media(max-height:540px){#guide{display:none}#tools{display:none}}
+@media(max-height:540px) and (min-width:500px){
+ :root{--dock:calc(36px + env(safe-area-inset-bottom))}
+ #bottom{bottom:calc(var(--dock) + 6px);justify-content:center}
+ #dock{padding-bottom:env(safe-area-inset-bottom)}
+ #concept-index:not([hidden]){
+  width:min(29vw,246px);left:auto;right:0;top:var(--index-top);bottom:calc(var(--dock) + 42px);height:auto;
+  grid-template-columns:1fr;grid-auto-rows:min-content;padding:0 var(--gutter) 0 12px;
+  border:0;border-left:1px solid var(--line);overflow-y:auto;align-content:safe center
+ }
+ #concept-index::before{content:attr(data-chapter);color:var(--ac);font-weight:700;font-size:12px;line-height:1.22;margin:0 0 5px}
+ #concept-index button{min-height:clamp(20px,6.1vh,29px);font-size:clamp(10.5px,1.38vw,13px)}
+ #concept-index b{width:14px;height:14px;font-size:9px}
+}
+@media(max-height:540px) and (min-width:500px) and (max-width:760px){
+ #sub:not(.overview){display:none}header{padding-top:5px}#actions{top:5px}h1{max-width:100%;margin:4px 0;font-size:17px}
+ #concept-index:not([hidden]){padding-left:6px;padding-right:6px}
+ #concept-index::before{font-size:11px}
+}
+@media(max-height:360px) and (min-width:500px){
+ #concept-index:not([hidden]){bottom:calc(var(--dock) + 6px)}
+ #bottom{right:min(29vw,246px)}
+ #concept-index button{min-height:18.5px}
+}
