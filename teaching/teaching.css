@@ -1,0 +1,17 @@
+#teaching{scroll-margin-top:72px}
+#teaching .economics-course{margin-top:26px}
+#teaching .course-map-link{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:20px;color:var(--ink);text-decoration:none;border-radius:18px;overflow:hidden;background:var(--surface);padding:clamp(19px,3vw,38px);border:1px solid transparent;transition:border-color .2s}
+#teaching .course-map-link:hover,#teaching .course-map-link:focus-visible{border-color:var(--accent)}
+#teaching .course-map-link img{max-width:none;width:109%;height:auto;margin:0 0 0 -4%;transition:transform .45s}
+#teaching .course-copy{display:grid;justify-items:start;gap:20px}
+#teaching .course-name{font:400 clamp(28px,3.1vw,43px)/1.12 'Newsreader',serif;letter-spacing:-.027em;text-wrap:balance}
+#teaching .catalogue-id{color:var(--muted);font:12px/1.5 var(--meta-font,monospace);letter-spacing:.05em}
+#teaching .explore-course,#teaching .class-links a{font-size:14px;font-weight:600;color:var(--accent)}
+#teaching .explore-course span{display:inline-block;margin-left:.4em}
+#teaching .class-links{display:flex;gap:12px 24px;align-items:center;flex-wrap:wrap;padding:20px 0 0;color:var(--muted);font-size:13px}
+#teaching .class-links>span{margin-right:auto}
+#teaching .class-links small{font-size:11px;margin-left:.4em;color:var(--muted)}
+body.dark #teaching img{filter:invert(1) hue-rotate(174deg) brightness(1.2)}
+@media(max-width:767px){#teaching .course-map-link{grid-template-columns:1fr;gap:16px}#teaching .course-copy{gap:13px}#teaching .course-map-link img{width:100%;max-height:178px;margin:0}#teaching .class-links{display:grid;gap:10px}}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){#teaching .course-map-link:hover img{transform:scale(1.04)}}
+@media(min-width:900px) and (max-width:1160px){html[lang] body .english-nav .english-menu{gap:12px}}
