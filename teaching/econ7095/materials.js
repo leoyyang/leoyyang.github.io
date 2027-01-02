@@ -13,8 +13,8 @@ const materials = [
         "title": "Intergenerational Equity",
         "zh": "代际公平",
         "length": "15:00",
-        "src": "01-1.mp4",
-        "poster": "01-1.jpg",
+        "src": "01-1.mp4?v=5",
+        "poster": "01-1.jpg?v=5",
         "cc": "01-1.vtt",
         "transcript": "01-1.html",
         "cues": [

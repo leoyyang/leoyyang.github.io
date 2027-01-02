@@ -130,3 +130,27 @@ h1{max-width:100%;font-size:clamp(21px,5.4vw,29px);margin:13px 0 5px}#sub{font-s
  #bottom{right:min(29vw,246px)}
  #concept-index button{min-height:18.5px}
 }
+
+/* Each visible chapter title names its subject in full. */
+#sub:not(.overview) strong{white-space:normal;line-height:1.25;text-wrap:balance}
+#sub strong{flex-shrink:0;max-width:58%}
+#sub:not(.overview){align-items:baseline}
+#hint{max-width:min(360px,88vw);white-space:normal}
+.preview #preview-nav{bottom:6px;min-height:44px}
+.preview #preview-nav button{flex:none}
+.preview #preview-title{min-width:0;width:min(280px,calc(100vw - 108px));line-height:1.23;text-wrap:balance}
+@media(max-width:320px){.preview #preview-title{font-size:11.5px}}
+@media(min-width:1121px) and (min-height:541px){
+ :root{--dock:104px}
+ #rail{grid-template-columns:.73fr 1fr 1.03fr 1fr 1.12fr 1.02fr 1fr .96fr 1.4fr 1fr 1.03fr 1.1fr}
+ #rail .stop{padding:17px 3px 0;justify-content:flex-start;gap:7px;min-width:0}
+ #rail .stop span{white-space:normal;font-size:clamp(10.5px,.85vw,13px);line-height:1.23;text-wrap:balance;letter-spacing:0}
+ :lang(zh) #rail .stop span{font-size:clamp(11px,.92vw,14px)}
+}
+@media(max-width:760px){
+ #sub:not(.overview){white-space:normal;overflow:visible}
+ #sub:not(.overview) strong{max-width:100%;display:block;font-size:clamp(11.5px,3.35vw,14px)}
+ #sub:not(.overview) span{display:none}
+}
+#concept-index:not([hidden]).all-modules{overflow-y:auto;align-content:start;grid-auto-rows:min-content;overscroll-behavior:contain}
+#concept-index.all-modules button{padding:4px 0}

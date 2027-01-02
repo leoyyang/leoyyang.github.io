@@ -8,8 +8,8 @@ const DATA={
    "id": "M01",
    "date": "2027-01-11",
    "i": 1,
-   "zh": "福利与取舍",
-   "short": "Welfare",
+   "zh": "ESG 与社会福利",
+   "short": "ESG and Economic Welfare",
    "qe": "Who gains when a dam replaces a coal plant?",
    "cz": "我能解释为什么一个项目对投资者有利，却可能让下游居民受损。",
    "ce": "I can explain how a profitable dam can leave people downstream worse off.",
@@ -28,7 +28,7 @@ const DATA={
       -3.3
      ],
      "degree": 2,
-     "abbr": "Future generations"
+     "abbr": "Intergenerational equity"
     },
     {
      "k": 12,
@@ -114,7 +114,11 @@ const DATA={
      15
     ]
    ],
-   "color": "#55f4df"
+   "color": "#55f4df",
+   "mapLines": [
+    "ESG and",
+    "Economic Welfare"
+   ]
   },
   {
    "cn": "环境风险与政策选择",
@@ -123,8 +127,8 @@ const DATA={
    "id": "M02",
    "date": "2027-01-18",
    "i": 2,
-   "zh": "环境与政策",
-   "short": "Environment",
+   "zh": "环境风险与政策选择",
+   "short": "Environmental Risks and Policy",
    "qe": "Which policy would actually reduce pollution?",
    "cz": "我能判断污染由谁承担、哪种政策改变了行为，以及哪些环境改善仍缺少证据。",
    "ce": "I can explain how a policy changes behaviour and what evidence would show less pollution.",
@@ -282,7 +286,11 @@ const DATA={
      28
     ]
    ],
-   "color": "#7cceff"
+   "color": "#7cceff",
+   "mapLines": [
+    "Environmental",
+    "Risks and Policy"
+   ]
   },
   {
    "cn": "劳动、供应链与社会影响",
@@ -291,8 +299,8 @@ const DATA={
    "id": "M03",
    "date": "2027-01-25",
    "i": 3,
-   "zh": "劳动与供应链",
-   "short": "Labour",
+   "zh": "劳动权益与供应链",
+   "short": "Labour Rights and Supply Chains",
    "qe": "Do fewer complaints mean better working conditions?",
    "cz": "我能用工时、访谈和补发工资记录判断投诉下降是否代表劳动条件改善。",
    "ce": "I can check whether fewer complaints reflect safer work or greater fear of reporting.",
@@ -431,7 +439,11 @@ const DATA={
      37
     ]
    ],
-   "color": "#a4ed8c"
+   "color": "#a4ed8c",
+   "mapLines": [
+    "Labour Rights and",
+    "Supply Chains"
+   ]
   },
   {
    "cn": "公司治理与激励",
@@ -440,8 +452,8 @@ const DATA={
    "id": "M04",
    "date": "2027-02-01",
    "i": 4,
-   "zh": "治理与激励",
-   "short": "Governance",
+   "zh": "公司治理与激励机制",
+   "short": "Corporate Governance and Incentives",
    "qe": "What happens when managers earn a bonus for zero complaints?",
    "cz": "我能指出零投诉奖金如何诱使经理隐瞒问题，并设计独立核查。",
    "ce": "I can explain how a bonus can discourage reporting and propose an independent check.",
@@ -544,7 +556,11 @@ const DATA={
      45
     ]
    ],
-   "color": "#ffd079"
+   "color": "#ffd079",
+   "mapLines": [
+    "Corporate Governance",
+    "and Incentives"
+   ]
   },
   {
    "cn": "可持续金融与投资决策",
@@ -553,8 +569,8 @@ const DATA={
    "id": "M05",
    "date": "2027-02-15",
    "i": 5,
-   "zh": "投资与融资",
-   "short": "Finance",
+   "zh": "可持续金融与投资决策",
+   "short": "Sustainable Finance and Investing",
    "qe": "What exactly does a sustainable bond commit the issuer to do?",
    "cz": "我能从合同里判断资金投向、谁来核验，以及目标落空后谁承担损失。",
    "ce": "I can identify what a bond finances, who checks performance and what happens if the issuer misses a target.",
@@ -693,7 +709,11 @@ const DATA={
      57
     ]
    ],
-   "color": "#ff9387"
+   "color": "#ff9387",
+   "mapLines": [
+    "Sustainable Finance",
+    "and Investing"
+   ]
   },
   {
    "cn": "可持续披露与鉴证",
@@ -702,8 +722,8 @@ const DATA={
    "id": "M06",
    "date": "2027-02-22",
    "i": 6,
-   "zh": "披露与鉴证",
-   "short": "Reporting",
+   "zh": "ESG 披露与鉴证",
+   "short": "ESG Reporting and Assurance",
    "qe": "What does a railway’s emissions target actually cover?",
    "cz": "我能从港铁原表读出基期、范围、单位与目标，并说清鉴证覆盖了哪一项。",
    "ce": "I can read a rail emissions target and identify which figures an assurance provider actually checked.",
@@ -842,7 +862,11 @@ const DATA={
      67
     ]
    ],
-   "color": "#81a9ff"
+   "color": "#81a9ff",
+   "mapLines": [
+    "ESG Reporting",
+    "and Assurance"
+   ]
   },
   {
    "cn": "数据、评级与指数",
@@ -851,8 +875,8 @@ const DATA={
    "id": "M07",
    "date": "2027-03-01",
    "i": 7,
-   "zh": "数据与评级",
-   "short": "Ratings",
+   "zh": "ESG 数据、评级与指数",
+   "short": "ESG Data, Ratings and Indices",
    "qe": "Why can two agencies rate the same company differently?",
    "cz": "我能从原表追到评分，解释两家评级商为何分歧，以及企业为何进出指数。",
    "ce": "I can trace a score to its source and explain why an index decision can differ from a rating.",
@@ -955,17 +979,21 @@ const DATA={
      75
     ]
    ],
-   "color": "#c496ff"
+   "color": "#c496ff",
+   "mapLines": [
+    "ESG Data, Ratings",
+    "and Indices"
+   ]
   },
   {
-   "cn": "中国内地与香港的 ESG 制度",
-   "en": "ESG in Mainland China and Hong Kong",
+   "cn": "中国内地与香港的 ESG 监管制度比较",
+   "en": "Comparing ESG Regulation in Mainland China and Hong Kong",
    "q": "同一家沪港上市公司，哪些要求来自财政部，哪些来自交易所，哪些取决于排放设施？",
    "id": "M08",
    "date": "2027-03-08",
    "i": 8,
-   "zh": "内地与香港",
-   "short": "Listing rules",
+   "zh": "中国内地与香港的 ESG 监管制度比较",
+   "short": "ESG Regulation in Mainland China and Hong Kong",
    "qe": "Which rules apply to a company listed in Shanghai and Hong Kong?",
    "cz": "我能按主体、上市地、指数身份和报告期判断义务，并分清碳市场履约与项目分类。",
    "ce": "I can identify which obligations follow from a listing, which follow from a facility and which apply to a project.",
@@ -984,7 +1012,7 @@ const DATA={
       48.8
      ],
      "degree": 2,
-     "abbr": "Reporting rules"
+     "abbr": "Standards and listing duties"
     },
     {
      "k": 82,
@@ -1000,7 +1028,7 @@ const DATA={
       43.5
      ],
      "degree": 3,
-     "abbr": "Mainland markets"
+     "abbr": "Shanghai and Shenzhen listings"
     },
     {
      "k": 83,
@@ -1016,7 +1044,7 @@ const DATA={
       37.1
      ],
      "degree": 2,
-     "abbr": "HKEX rules"
+     "abbr": "Hong Kong climate disclosures"
     },
     {
      "k": 84,
@@ -1032,7 +1060,7 @@ const DATA={
       36
      ],
      "degree": 5,
-     "abbr": "Dual listings"
+     "abbr": "Dual listings and timing"
     },
     {
      "k": 85,
@@ -1048,7 +1076,7 @@ const DATA={
       -0.6
      ],
      "degree": 4,
-     "abbr": "ETS compliance"
+     "abbr": "Facilities and eligible projects"
     }
    ],
    "b": 4,
@@ -1068,7 +1096,12 @@ const DATA={
      85
     ]
    ],
-   "color": "#72fbef"
+   "color": "#72fbef",
+   "mapLines": [
+    "ESG Regulation in",
+    "Mainland China",
+    "and Hong Kong"
+   ]
   },
   {
    "cn": "漂绿、反 ESG 与政策取舍",
@@ -1077,8 +1110,8 @@ const DATA={
    "id": "M09",
    "date": "2027-03-15",
    "i": 9,
-   "zh": "漂绿与争议",
-   "short": "ESG claims",
+   "zh": "漂绿与反 ESG 争议",
+   "short": "Greenwashing and ESG Backlash",
    "qe": "When a fund sells a coal stock, whose emissions fall?",
    "cz": "我能区分基金换仓、企业减排和社区就业变化，判断一项宣传能否成立。",
    "ce": "I can distinguish a cleaner portfolio from cleaner production and identify who bears the cost of a transition.",
@@ -1162,7 +1195,11 @@ const DATA={
      94
     ]
    ],
-   "color": "#ff98cc"
+   "color": "#ff98cc",
+   "mapLines": [
+    "Greenwashing and",
+    "ESG Backlash"
+   ]
   },
   {
    "cn": "气候风险、企业适应与金融压力测试",
@@ -1171,8 +1208,8 @@ const DATA={
    "id": "M10",
    "date": "2027-03-22",
    "i": 10,
-   "zh": "气候压力测试",
-   "short": "Climate stress",
+   "zh": "气候风险与银行压力测试",
+   "short": "Climate Risk and Bank Stress Tests",
    "qe": "How can one flooded factory put a lender’s portfolio at risk?",
    "cz": "我能从一次洪水追到工厂现金流和抵押品，再解释同一区域多笔贷款为何一起承压。",
    "ce": "I can trace a flood through a borrower’s cash flow and collateral to losses across a bank’s loan portfolio.",
@@ -1275,17 +1312,21 @@ const DATA={
      105
     ]
    ],
-   "color": "#ffbe70"
+   "color": "#ffbe70",
+   "mapLines": [
+    "Climate Risk and",
+    "Bank Stress Tests"
+   ]
   },
   {
-   "cn": "ESG 研究与证据判断",
-   "en": "What Does the Evidence Say about ESG?",
+   "cn": "ESG 研究中的因果识别",
+   "en": "Causal Inference in ESG Research",
    "q": "一家 ESG 表现好的企业更赚钱，是否足以说明 ESG 让它更赚钱？",
    "id": "M11",
    "date": "2027-04-12",
    "i": 11,
-   "zh": "研究证据",
-   "short": "Evidence",
+   "zh": "ESG 研究中的因果识别",
+   "short": "Causal Inference in ESG Research",
    "qe": "Do profitable firms invest more in ESG, or does ESG improve profits?",
    "cz": "我能为一个 ESG 主张选出合适的比较对象，并说明数据支持的结论到哪里为止。",
    "ce": "I can choose a credible comparison for an ESG claim and state what the evidence still cannot establish.",
@@ -1304,7 +1345,7 @@ const DATA={
       -48.7
      ],
      "degree": 6,
-     "abbr": "Data versions"
+     "abbr": "Outcomes and data versions"
     },
     {
      "k": 112,
@@ -1320,7 +1361,7 @@ const DATA={
       20.8
      ],
      "degree": 3,
-     "abbr": "Causality"
+     "abbr": "Close votes and causality"
     },
     {
      "k": 113,
@@ -1336,7 +1377,7 @@ const DATA={
       12.6
      ],
      "degree": 3,
-     "abbr": "Asset returns"
+     "abbr": "Expected and realised returns"
     },
     {
      "k": 114,
@@ -1352,7 +1393,7 @@ const DATA={
       61.6
      ],
      "degree": 5,
-     "abbr": "Counterfactuals"
+     "abbr": "Interventions and counterfactuals"
     }
    ],
    "b": 4,
@@ -1371,7 +1412,11 @@ const DATA={
      114
     ]
    ],
-   "color": "#a9d4ff"
+   "color": "#a9d4ff",
+   "mapLines": [
+    "Causal Inference",
+    "in ESG Research"
+   ]
   }
  ],
  "X": [
@@ -2209,9 +2254,6 @@ const $=s=>document.getElementById(s),canvas=$('space'),ctx=canvas.getContext('2
 const by=k=>K[k].pos,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),tau=Math.PI*2;
 let segment=0,cn=false,active=0,selected=0,portrait=false,wide=true,W=0,H=0,D=1,scale=1,cy=0,anim=null,hover=0,modhover=0,starChosen=0,mobile=false,stars=[],sprites={},labels=[];
 const words=(en,zh)=>cn?zh:en,topic=i=>words(mod(i).short,mod(i).zh),point=k=>words(K[k].en,K[k].cn);
-const short=['','Welfare','Environment','Labour','Governance','Finance','Reporting','Ratings','Rules','ESG claims','Climate risk','Evidence'];
-const shortZH=['','社会福利','环境政策','劳动权益','公司治理','投资融资','披露鉴证','评级指数','两地制度','漂绿争议','气候风险','研究证据'];
-const names=['','ESG and social welfare','Environmental risks and policy','Labour and supply chains','Corporate governance','Sustainable finance','Reporting and assurance','Data, ratings and indices','Mainland China and Hong Kong','Greenwashing and ESG backlash','Climate risk and stress testing','What the evidence shows'];
 const orig=P.map(p=>[...p.pos]);
 const icons={
  spark:'<path d="M12 1l1.9 8.8L23 12l-9.1 1.8L12 23l-1.9-9.2L1 12l9.1-2.2z" fill="currentColor" stroke-width=".45"/><path d="M4 4l4 4m8 8 4 4m0-16-4 4M8 16l-4 4" stroke-width="1"/>',
@@ -2261,15 +2303,24 @@ function sideIndex(){return !preview&&wide&&H<=540&&W>=500}
 function indexed(){return (!preview&&wide&&mobile&&H>540)||sideIndex()}
 function conceptIndex(){
  const list=$('concept-index')
- list.hidden=!indexed()||!active||!!selected
+ list.hidden=!indexed()||!!selected
  if(list.hidden){list.replaceChildren();return}
+ list.classList.toggle('all-modules',!active)
+ if(!active){
+  list.classList.remove('in-step')
+  list.dataset.chapter=words('All modules','全课章节')
+  list.setAttribute('aria-label',list.dataset.chapter)
+  list.innerHTML=M.map(m=>'<button data-m="'+m.i+'" style="--ac:'+m.color+'"><b>'+pad(m.i)+'</b><span>'+topic(m.i)+'</span></button>').join('')
+  list.scrollTop=0
+  return
+ }
  list.innerHTML=mod(active).points.map(p=>{
   const group=segment&&p.b===segment?' class="current"':''
-  return '<button data-k="'+p.k+'"'+group+'><b>'+(p.k%10)+'</b><span>'+words(p.k===11?'Future generations':p.abbr,p.cn)+'</span></button>'
+  return '<button data-k="'+p.k+'"'+group+'><b>'+(p.k%10)+'</b><span>'+words(p.abbr,p.cn)+'</span></button>'
  }).join('')
  for(const item of list.children)item.title=point(+item.dataset.k)
  list.setAttribute('aria-label',words('Concepts in this module','本章知识点'))
- list.dataset.chapter=pad(active)+'  '+words(names[active],mod(active).cn)
+ list.dataset.chapter=pad(active)+'  '+topic(active)
  list.classList.toggle('in-step',!!segment)
 }
 function boundaries(){
@@ -2559,17 +2610,61 @@ function drawLabels(focus,neighbours,opacity){
  if(preview)candidates=hover?[hover]:[]
  else if(active&&wide&&!selected)candidates.push(...M.filter(m=>m.i!==active).map(m=>-m.i))
  if(selected&&wide)candidates=[selected]
+ // Place a chapter name next to its constellation. Try its outside edge
+ // first, then other sides. Reserve boxes for all stars and earlier names.
+ if(!active&&!preview&&!indexed()){
+  const preferred=['','L','L','L','B','B','B','B','T','R','R','R']
+  const size=clamp(Math.min(W/95,areaH/34),11.5,18),lh=size*1.19
+  g.font='700 '+size+'px Manrope,"PingFang SC",sans-serif'
+  for(const i of [8,11,1,4,5,7,6,3,2,9,10]){
+   const m=mod(i),key=pad(i),[mx,my]=positions[i]
+   const lines=cn?(i===8?['中国内地与香港的','ESG 监管制度比较']:[m.zh]):m.mapLines.slice()
+   lines[0]=key+'  '+lines[0]
+   const w=Math.max(...lines.map(l=>g.measureText(l).width))/2,h=lh*lines.length/2
+   const xs=m.points.map(p=>anchors[p.k][0]),ys=m.points.map(p=>anchors[p.k][1])
+   const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys)
+   if(x0>=W||x1<0||y0>=bottomY||y1<topY)continue
+   const sides={T:[mx,y0-10-h],B:[mx,y1+10+h],L:[x0-w-13,my],R:[x1+w+13,my]}
+   let best=null
+   for(const [side,[a,b]] of Object.entries(sides)){
+    for(let z=0;z<17;z++){
+     const delta=Math.ceil(z/2)*(z%2?1:-1)*lh
+     const sideway=side==='L'||side==='R'
+     const x=clamp(a+(sideway?0:delta),w+12,W-w-12),y=clamp(b+(sideway?delta:0),topY+h+1,bottomY-h-1)
+     const box=[x-w-5,y-h-3,x+w+5,y+h+3]
+     if(blocked(...box))continue
+     const cost=(side===preferred[i]?0:20)+Math.abs(delta)+Math.abs(x-a)*.3+Math.abs(y-b)*.3
+     if(!best||cost<best.cost)best={x,y,box,cost}
+     break
+    }
+   }
+   if(!best)continue
+   const {x,y,box}=best
+   const nearest=m.points.map(p=>anchors[p.k]).sort(([a,b],[c,d])=>Math.hypot(a-x,b-y)-Math.hypot(c-x,d-y))[0]
+   const [ax,ay]=nearest,tx=clamp(ax,x-w,x+w),ty=clamp(ay,y-h,y+h)
+   if(Math.hypot(ax-tx,ay-ty)>20){
+    g.globalAlpha=.56;g.lineWidth=.9;g.strokeStyle=m.color;g.beginPath();g.moveTo(ax,ay);g.lineTo(tx,ty);g.stroke()
+   }
+   g.globalAlpha=1;g.lineJoin='round';g.lineWidth=4;g.strokeStyle=paper;g.fillStyle=m.color
+   g.textAlign='center';g.textBaseline='middle'
+   lines.forEach((l,j)=>{const v=y+(j-(lines.length-1)/2)*lh;g.strokeText(l,x,v);g.fillText(l,x,v)})
+   occupied.push(box)
+   labels.push({l:box[0],up:box[1],r:box[2],bt:box[3],ref:-i,text:key+'  '+topic(i)})
+  }
+  candidates=candidates.filter(k=>!labels.some(l=>l.ref===k))
+ }
+
  const small=mobile||areaH<330
  for(let k of candidates){
   const [x,y]=k<0?positions[-k]:anchors[k]
   if(x<0||x>W||y<topY||y>bottomY)continue
   const dist=k<0?(mobile?22:36):wide?(preview?16:mobile?19:24):mobile?27:35
   const number=k<0?pad(-k):id(k)
-  const name=k<0?words(short[-k],shortZH[-k]):wide&&!selected?(k===11&&!mobile?point(k):words(K[k].abbr,K[k].cn)):small?words(K[k].abbr,K[k].cn):point(k)
+  const name=k<0?topic(-k):wide&&!selected?(k===11&&!mobile?point(k):words(K[k].abbr,K[k].cn)):small?words(K[k].abbr,K[k].cn):point(k)
   const col=k<0?mod(-k).color:co(k),lit=!focus||focus.has(k)
   const [mx,my]=k<0?[x,cy]:positions[active]
   const prefix=k<0&&mobile&&!active?'':number+'  '
-  const choices=k<0&&active?[number]:[prefix+name]
+  const choices=k<0&&(active||indexed())?[number]:[prefix+name]
   if(k>0&&!small&&!wide)choices.push(prefix+words(K[k].abbr,K[k].cn))
   if(!choices.includes(number))choices.push(number)
 
@@ -2680,7 +2775,7 @@ function paint(){
  $('backlink').href=words('/#teaching','/zh/#teaching')
  $('backlink').textContent=words('← Teaching','← 教学')
  $('tag').textContent='ECON 7095'+(mobile?'':('　 /　 '+(m?pad(active)+'　 /　 '+date:'HKBU　 /　 2027')));
- const subtitle=m?pad(active)+'  '+words(names[active],m.cn):words('ESG Universe','ESG 知识宇宙');
+ const subtitle=m?pad(active)+'  '+topic(active):words('ESG Universe','ESG 知识宇宙');
  const subject=document.createElement('strong');subject.textContent=subtitle;
  const line=document.createElement('span');line.textContent=m?words(m.qe,m.q):words('11 modules  ·  62 concepts  ·  118 connections','11 个模块 · 62 个知识点 · 118 条联系');
  $('sub').classList.toggle('overview',!m);$('sub').replaceChildren(subject,line);
@@ -2696,7 +2791,7 @@ function paint(){
  $('stepBy').onclick=stepBy;
  if(m&&segment){$('lesson').innerHTML='<b>'+words('Step ','讲段 ')+segment+' / '+m.b+'</b><span>'+m.blocks[segment-1].map(k=>id(k)+'　'+point(k)).join('　·　')+'</span>'}
  $('toggle').innerHTML=m?icon('list')+words('Review','本讲回顾'):words('Start with 01','进入第 1 讲')+icon('next');
- let html=Array.from({length:12},(_,i)=>'<button class="stop '+(i===active?'on':i<active?'done':'')+'" data-m="'+i+'" style="--c:'+(i?mod(i).color:accent)+'" aria-pressed="'+(i===active)+'" title="'+(i?mod(i).date+' · '+words(mod(i).en,mod(i).cn):words('Overview','全部'))+'"><i></i><b>'+(i?pad(i):words('ALL','总图'))+'</b><span>'+(i?(cn?shortZH:short)[i]:words('All modules','全课'))+'</span></button>').join('');
+ let html=Array.from({length:12},(_,i)=>'<button aria-label="'+(i?pad(i)+' '+topic(i):words('All modules','全部章节'))+'" class="stop '+(i===active?'on':i<active?'done':'')+'" data-m="'+i+'" style="--c:'+(i?mod(i).color:accent)+'" aria-pressed="'+(i===active)+'" title="'+(i?mod(i).date+' · '+words(mod(i).en,mod(i).cn):words('Overview','全部'))+'"><i></i><b>'+(i?pad(i):words('ALL','总图'))+'</b><span>'+(i?topic(i):words('All modules','全课'))+'</span></button>').join('');
  $('dock').innerHTML='<button id="prev" aria-label="Previous" class="step" '+(active?'':'disabled')+'>'+icon('prev')+'</button><div id="rail" style="--progress:'+active/12*100+'%">'+html+'</div><button class="step" id="next" aria-label="Next" '+(active===11?'disabled':'')+'>'+icon('next')+'</button>';
  $('lang').onclick=()=>{cn=!cn;paint();if(selected)card(selected);else hiding();hash();resize()};
  $('prev').onclick=()=>select(active-1);$('next').onclick=()=>select(active+1);$('toggle').onclick=()=>active?recap():select(1);
@@ -2804,7 +2899,7 @@ canvas.onpointermove=e=>{
  starChosen=v;canvas.hx=x;canvas.hy=y;
  hover=v>0&&mi(v)===active?v:0;modhover=v<0?-v:v>0&&mi(v)!==active?mi(v):0;
  $('hint').hidden=!v||preview||!modhover;
- if(v){$('hint').textContent=modhover?pad(modhover)+'  '+words(names[modhover],mod(modhover).cn):'';
+ if(v){$('hint').textContent=modhover?pad(modhover)+'  '+topic(modhover):'';
  $('hint').style.left=Math.max(5,Math.min(W-$('hint').offsetWidth-12,x+17))+'px';$('hint').style.top=(y+42>H?y-50:y+20)+'px'}
  need()
 };
