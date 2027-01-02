@@ -2255,15 +2255,34 @@ function fly(t,ms=560){
  else anim={t,from,begin:performance.now(),ms,arc:clamp(distance/W*.40,0,.91)}
  need()
 }
+// Phones use a direct index so the labels of a dense chapter do not cover
+// adjacent constellations. Reserve the same space for every chapter.
+function indexed(){return !preview&&wide&&mobile&&H>540}
+function conceptIndex(){
+ const list=$('concept-index')
+ list.hidden=!indexed()||!active||!!selected
+ if(list.hidden){list.replaceChildren();return}
+ list.innerHTML=mod(active).points.map(p=>{
+  const group=segment&&p.b===segment?' class="current"':''
+  return '<button data-k="'+p.k+'"'+group+'><b>'+(p.k%10)+'</b><span>'+words(p.k===11?'Future generations':p.abbr,p.cn)+'</span></button>'
+ }).join('')
+ for(const item of list.children)item.title=point(+item.dataset.k)
+ list.setAttribute('aria-label',words('Concepts in this module','本章知识点'))
+ list.classList.toggle('in-step',!!segment)
+}
 function boundaries(){
  cx=W*.5;topY=preview?5:Math.max($('title').getBoundingClientRect().bottom,$('actions').getBoundingClientRect().bottom)+10
- bottomY=preview?H-7:Math.min($('bottom').getBoundingClientRect().top-6,$('guide').hidden?H:$('guide').getBoundingClientRect().top-8)
+ bottomY=preview?H-7:$('bottom').getBoundingClientRect().top-6
+ if(!preview&&H>540&&!selected){
+  bottomY=Math.min(bottomY,$('guide').getBoundingClientRect().top-8)
+  if(indexed())bottomY-=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--index-height'))
+ }
  cy=(topY+bottomY)*.5
  scale=Math.max(.05,Math.min(W/1480,(bottomY-topY)/675))
  if(H>W*1.17&&!preview)scale=Math.max(.05,Math.min(W/685,(bottomY-topY)/1480))
 }
 function fit(quick=false,reset=false){
- boundaries()
+ manualCamera=false;boundaries()
  let c={a:reset?0:cam.a,b:reset?0:cam.b}
  const subset=wide?P:mod(active).points,ps=subset.map(p=>turn(p.pos,c))
  let xs=ps.map(p=>p[0]),ys=ps.map(p=>p[1])
@@ -2278,7 +2297,9 @@ function fit(quick=false,reset=false){
  let spanX=w*(wide?.80:preview?.66:mobile?.68:.60)
  let spanY=h*(wide?.80:preview?.67:mobile?.74:.67)
  if(!preview&&mobile&&!wide)spanX=Math.max(120,w-115)
- if(wide&&W<760)spanX=w*.70
+ if(wide&&mobile&&!preview){spanX=w*.69;spanY=h*.86}
+ if(wide&&preview){spanX=W*.82;spanY=h*.73}
+ if(selected&&wide)spanY=h*.72
  let s=Math.max(.05,Math.min(spanX/Math.max(60,right-left),spanY/Math.max(60,bottom-up)))
  if(segment&&!wide&&!selected){
   const group=mod(active).blocks[segment-1].map(k=>turn(by(k),c))
@@ -2286,7 +2307,7 @@ function fit(quick=false,reset=false){
   x+=(mean(0)-x)*.23;y+=(mean(1)-y)*.23
   s*=1.07
  }
- if(selected){
+ if(selected&&!wide){
   let u=turn(by(selected),c)
   x=x*.44+u[0]*.56;y=y*.44+u[1]*.56
  }
@@ -2304,7 +2325,7 @@ function resize(){
  fit(true);need()
 }
 function zoom(r,x=cx,y=cy){
- anim=null
+ manualCamera=true;anim=null
  const before=cam.z;cam.z=clamp(cam.z*r,.38,55)
  cam.x+=(x-cx)/scale*(1/before-1/cam.z)
  cam.y+=(y-cy)/scale*(1/before-1/cam.z)
@@ -2382,7 +2403,7 @@ function drawEdge(e,index,time,w,bright){
  const g=ctx,c=e.group?muted:co(e.a)
  const bend=(index%2?1:-1)*(e.group?.072:.054)
  const mx=(x+u)*.5-(v-y)*bend,my=(y+v)*.5+(u-x)*bend
- g.globalAlpha=w;g.lineWidth=e.group?.9:bright?1.65:wide?.96:1.25
+ g.globalAlpha=w;g.lineWidth=preview?(bright?1.42:.78):e.group?(bright?1.35:.97):bright?1.9:wide?1.04:1.25
  g.strokeStyle=c;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(mx,my,u,v);g.stroke()
  if(w>.32&&!motion.matches&&(!wide||bright)){
   const f=(time*(.11+index%5*.012)+index*.268)%1
@@ -2393,76 +2414,118 @@ function drawEdge(e,index,time,w,bright){
   }
  }
 }
-function drawStar(p,time,alpha,on){
+// A chapter change moves the light. The camera moves only for an explicit
+// zoom, a changed viewport or to make room for a concept panel.
+let manualCamera=false
+let illumination = M.map(() => 1), fade = null
+function highlight(i,quick){
+ const target=M.map(m=>!i||m.i===i?1:0)
+ if(quick||motion.matches){
+  illumination=target;fade=null
+ }else if(illumination.some((x,j)=>x!==target[j])){
+  fade={from:illumination.slice(),to:target,begin:performance.now()}
+ }else fade=null
+ need()
+}
+function updateLight(now){
+ if(!fade)return
+ const t=motion.matches?1:clamp((now-fade.begin)/440,0,1)
+ const u=t*t*(3-2*t)
+ illumination=fade.from.map((v,i)=>v+(fade.to[i]-v)*u)
+ if(t>=1){illumination=fade.to;fade=null}
+}
+function drawStar(p,time,alpha,lit,power){
  const [x,y,z]=coords[p.k],color=co(p.k),g=ctx
- const hit=hover===p.k||selected===p.k,primary=hit||on
- const r=(wide?(mobile?2.7:3.9):preview?5.1:mobile?7.2:9.6)*clamp(.79+p.degree*.047+z*.001,.8,1.36)*(primary?1.22:1)
+ const main=lit||hover===p.k||selected===p.k
+ const base=wide?(preview?(W<380?1.85:2.25):mobile?2.65:3.73):mobile?7.2:9.6
+ const extra=wide&&active?(preview?1.85:mobile?2.05:2.65)*power:0
+ const r=(base+extra)*clamp(.79+p.degree*.047+z*.001,.8,1.36)*(main?1.19:1)
  const pulse=1+Math.sin(time*1.4+p.k)*.12
- if(!wide||on){
-  const size=r*(dark?5.8:4.5)*pulse,grad=g.createRadialGradient(x,y,0,x,y,size)
-  grad.addColorStop(0,color+(dark?'db':'76'));grad.addColorStop(.4,color+(dark?'49':'23'));grad.addColorStop(1,color+'00')
+ if((active&&power>.05)||main){
+  const size=r*(dark?5.1:4.45)*pulse,grad=g.createRadialGradient(x,y,0,x,y,size)
+  grad.addColorStop(0,color+(dark?'e1':'7b'));grad.addColorStop(.4,color+(dark?'50':'28'));grad.addColorStop(1,color+'00')
   g.globalAlpha=alpha;circle(x,y,size,grad)
-  g.globalAlpha=alpha*(primary?.82:.31);g.lineWidth=1;g.strokeStyle=color;g.beginPath();g.arc(x,y,r*1.7*pulse,0,tau);g.stroke()
-  if(primary||(!segment&&!hover&&!selected&&p.k===active*10+1)){
-   const u=(time*.38)%1;g.globalAlpha=alpha*(1-u)*.6;g.beginPath();g.arc(x,y,r*(1.9+1.9*u),0,tau);g.stroke()
+  g.globalAlpha=alpha*(main?.90:.48);g.lineWidth=1;g.strokeStyle=color;g.beginPath();g.arc(x,y,r*1.62*pulse,0,tau);g.stroke()
+  if(main||(!segment&&!hover&&!selected&&p.k===active*10+1)){
+   const u=(time*.38)%1;g.globalAlpha=alpha*(1-u)*.66;g.beginPath();g.arc(x,y,r*(1.9+1.9*u),0,tau);g.stroke()
   }
  }
- g.globalAlpha=alpha;circle(x,y,r+1.2,paper);circle(x,y,r,color)
- if(wide)circle(x,y,r*.34,paper)
- else starShape(x,y,r*.92,dark?'#071326':'#fffef9',alpha)
+ g.globalAlpha=alpha
+ circle(x,y,r+(preview?.7:1.25),paper);circle(x,y,r,color)
+ if(indexed()&&active===mi(p.k)&&!selected){
+  const n=H<720?6.75:8
+  g.globalAlpha=Math.max(.62,alpha);circle(x,y,n+.9,paper);circle(x,y,n,color)
+  g.fillStyle=dark?'#101624':'#ffffff';g.textAlign='center';g.textBaseline='middle'
+  g.font='700 '+(H<720?9.4:10.6)+'px Manrope,sans-serif';g.fillText(p.k%10,x,y+.3)
+ }else if((power>.58&&active)||main)starShape(x,y,r*.96,dark?'#071326':'#fffef9',alpha)
+ else circle(x,y,r*.32,paper)
 }
-let visiblePoints=[]
+const visiblePoints=P,anchors={}
 function sky(time,now){
- const g=ctx,f=camera(now),j=modhover||active,k=hover||selected
- const s=scale*cam.z,changing=anim&&prevGroup!==active
- const level=changing?clamp((f-.18)*1.7,0,1):1
+ camera(now);updateLight(now)
+ const g=ctx,k=hover||selected,s=scale*cam.z
  const neighbours=new Set(E.filter(e=>related(k,e)).map(e=>e.a===k?e.b:e.a))
  const focus=k?new Set([k]):segment?new Set(mod(active).blocks[segment-1]):null
+ const light=i=>illumination[i-1]
  g.globalAlpha=1;g.fillStyle=paper;g.fillRect(0,0,W,H)
  g.save();g.beginPath();g.rect(0,topY-5,W,bottomY-topY+10);g.clip();background(time)
- let emphasis=i=>wide?(j?(i===j?1:.32):1):i===active?level:changing&&prevGroup===i?1-f:0
  for(let m of M){
   let x=0,y=0
   for(let p of m.points){
    const a=proj(p.pos)
-   const amplitude=wide?Math.min(1.9,s*2.3):preview?3.8:mobile?4.5:8
+   // Lay out labels before the small idle motion to prevent text jumping.
+   anchors[p.k]=a.slice(0,2)
+   x+=a[0];y+=a[1]
+   const amplitude=Math.min(preview?.76:wide?.68:4,s*2.25)
    a[0]+=Math.sin(phase*.61+p.k*2.3)*amplitude
    a[1]+=Math.cos(phase*.52+p.k*.9)*amplitude*.78
-   coords[p.k]=a;x+=a[0];y+=a[1]
+   coords[p.k]=a
   }
-  positions[m.i]=[x/m.n,y/m.n]
-  const weight=emphasis(m.i)
-  if(weight>0){
-   const size=wide?clamp(465*s,73,570):clamp(459*s,Math.min(W,H)*.64,W*1.35)
-   g.globalAlpha=weight*(wide?.83:.95)
-   const [x0,y0]=positions[m.i]
-   g.drawImage(cloudFor(m),x0-size/2,y0-size*.34,size,size*.68)
+  const mx=x/m.n,my=y/m.n
+  positions[m.i]=[mx,my]
+  const power=light(m.i)
+  const size=wide?clamp(528*s,65,640):clamp(459*s,Math.min(W,H)*.64,W*1.35)
+  g.globalAlpha=active?.11+.89*power:.68
+  g.drawImage(cloudFor(m),mx-size/2,my-size*.34,size,size*.68)
+  if(active&&power>.01){
+   const radius=clamp(156*s,preview?28:46,250)
+   const aura=g.createRadialGradient(mx,my,0,mx,my,radius)
+   aura.addColorStop(0,m.color+(dark?'29':'1c'))
+   aura.addColorStop(.68,m.color+(dark?'15':'0d'))
+   aura.addColorStop(1,m.color+'00')
+   g.globalAlpha=power;circle(mx,my,radius,aura)
   }
  }
- for(let i=0;i<E.length;i++){
-  const e=E[i],a=mi(e.a),b=mi(e.b)
-  if(e.group){
-   if(wide&&j&&(j===a||j===b))drawEdge(e,i,time,.45,false)
-   continue
-  }
-  let alpha=emphasis(a)
-  if(alpha<.01)continue
-  const lit=focus&&(focus.has(e.a)||focus.has(e.b))
-  drawEdge(e,i,time,alpha*(wide?.60:focus?(lit?.95:.14):.68),lit)
+ // All 81 internal links and 37 cross-module links remain in the scene.
+ // Paint strong lines last so faint connections never obscure the lesson.
+ function edgeStrength(e){
+  const a=mi(e.a),b=mi(e.b),power=Math.max(light(a),light(b))
+  const direct=!!focus&&(focus.has(e.a)||focus.has(e.b))
+  if(direct)return e.group?.80:1
+  if(!active)return e.group?(modhover===a||modhover===b?.52:.18):.62
+  if(e.group)return (dark?.12:.105)+(focus?.095:.23)*power
+  return (dark?.22:.195)+power*(focus?.26:.74)
  }
- for(let p of P){
-  let alpha=emphasis(mi(p.k));if(alpha<.01)continue
-  let lit=focus?.has(p.k)||wide&&j===mi(p.k)
-  if(focus&&!lit)alpha*=neighbours.has(p.k)?.75:.29
-  drawStar(p,time,alpha,lit)
+ for(let pass=0;pass<2;pass++)for(let i=0;i<E.length;i++){
+  const e=E[i],w=edgeStrength(e)
+  if(Number(w>.5)!==pass)continue
+  drawEdge(e,i,time,w,!!(active&&w>.67))
  }
- visiblePoints=wide?P:mod(active).points
+ for(let pass=0;pass<2;pass++)for(let p of P){
+  const chapter=mi(p.k),power=light(chapter),lit=!!focus?.has(p.k)
+  let alpha=active?.35+power*.65:1
+  if(focus&&!lit)alpha=neighbours.has(p.k)?.88:.30+.32*power
+  if(lit)alpha=1
+  if(Number(alpha>.72)!==pass)continue
+  drawStar(p,time,alpha,lit,power)
+ }
  g.globalAlpha=1;labels=[]
- if(!changing||f>.68)drawLabels(focus,neighbours,changing?clamp((f-.68)/.30,0,1):1)
+ drawLabels(focus,neighbours,active?.38+.62*light(active):1)
  g.restore()
 }
+
 function loop(t){
- if(frameVisible&&!document.hidden&&!viewer.open&&(dirty||anim||!motion.matches&&t-last>32)){
+ if(frameVisible&&!document.hidden&&!viewer.open&&(dirty||anim||fade||!motion.matches&&t-last>32)){
   const dt=clamp(t-last,0,55)/1000
   if(!motion.matches&&!pointer&&!hover&&!modhover&&t>touchTime+600)phase+=dt
   sky(motion.matches?0:t*.001,t);dirty=false;last=t
@@ -2473,67 +2536,75 @@ motion.addEventListener?.('change',need)
 
 function drawLabels(focus,neighbours,opacity){
  const g=ctx,areaH=bottomY-topY
- const font=wide?(mobile?11.5:clamp(W/94,12,17)):preview?12:mobile?12:clamp(W/79,13,20)
+ const font=preview?11:wide?(mobile?11.5:clamp(W/90,12.5,17)):mobile?12:clamp(W/79,13,20)
  const occupied=[],maxX=W-8
  const blocked=(l,t,r,b)=>occupied.some(q=>l<q[2]&&r>q[0]&&t<q[3]&&b>q[1])
  const avoid=el=>{const r=el.getBoundingClientRect();if(r.width)occupied.push([r.left-6,r.top-5,r.right+6,r.bottom+5])}
  if(!preview){avoid($('tools'));if(selected)avoid($('card'))}
- if(!wide)for(const p of visiblePoints){
-   let [x,y]=coords[p.k],d=preview?9:mobile?14:20
-   occupied.push([x-d,y-d,x+d,y+d])
+ const current=active?mod(active).points:[]
+ // Keep the instructor's labels easy to distinguish from the reference numbers.
+ for(const p of visiblePoints){
+  if(!wide&&mi(p.k)!==active)continue
+  let [x,y]=anchors[p.k],d=wide?(mi(p.k)===active?(preview?5:mobile?8:12):3.5):mobile?14:20
+  occupied.push([x-d,y-d,x+d,y+d])
  }
- let candidates=wide?M.map(m=>-m.i):visiblePoints.map(p=>p.k)
- if(preview)candidates=[hover||active*10+1]
- if(!wide&&focus)candidates.sort((a,b)=>Number(focus.has(b))-Number(focus.has(a)))
+ let candidates=active?(indexed()&&!selected?[]:current.map(p=>p.k)):M.map(m=>-m.i)
+ if(preview)candidates=hover?[hover]:[]
+ else if(active&&wide&&!selected)candidates.push(...M.filter(m=>m.i!==active).map(m=>-m.i))
+ if(selected&&wide)candidates=[selected]
  const small=mobile||areaH<330
  for(let k of candidates){
-  const [x,y]=k<0?positions[-k]:coords[k]
+  const [x,y]=k<0?positions[-k]:anchors[k]
   if(x<0||x>W||y<topY||y>bottomY)continue
-  const dist=k<0?(mobile?22:38):preview?21:mobile?27:35
+  const dist=k<0?(mobile?22:36):wide?(preview?16:mobile?19:24):mobile?27:35
   const number=k<0?pad(-k):id(k)
-  const name=k<0?words(short[-k],shortZH[-k]):preview&&k===11?point(k):small?words(K[k].abbr,K[k].cn):point(k)
+  const name=k<0?words(short[-k],shortZH[-k]):wide&&!selected?(k===11&&!mobile?point(k):words(K[k].abbr,K[k].cn)):small?words(K[k].abbr,K[k].cn):point(k)
   const col=k<0?mod(-k).color:co(k),lit=!focus||focus.has(k)
   const [mx,my]=k<0?[x,cy]:positions[active]
-  const prefix=k<0&&mobile?'':number+'  '
-  const choices=[prefix+name]
-  if(k>0&&!small)choices.push(prefix+words(K[k].abbr,K[k].cn))
-  choices.push(number)
+  const prefix=k<0&&mobile&&!active?'':number+'  '
+  const choices=k<0&&active?[number]:[prefix+name]
+  if(k>0&&!small&&!wide)choices.push(prefix+words(K[k].abbr,K[k].cn))
+  if(!choices.includes(number))choices.push(number)
 
   for(let label of choices){
-   const size=label===number?Math.min(font,13):font
-   g.font=(lit?'700 ':'500 ')+size+'px Manrope,"PingFang SC",sans-serif'
+   const size=k<0&&active?(mobile?10:12):label===number?Math.min(font,13):font
+   g.font=(k<0&&active?'500 ':'700 ')+size+'px Manrope,"PingFang SC",sans-serif'
    const width=g.measureText(label).width,hh=size*.7+2
    if(width>W-18)continue
    let b=null,cost=Infinity
-   const fixed=k<0?[0,1,2,3]:[0,1,2,3,4,5,6,7]
-   for(let ring=0;ring<(small?9:5);ring++){
+   const fixed=k<0?[0,1,2,3]:[0,1,2,3,4,5,6,7,8,9,10,11]
+   for(let ring=0;ring<(k<0&&active?3:small?10:7);ring++){
     const dy=dist+ring*(hh*1.7+5)
     for(let loc of fixed){
      const direction=loc%2?-1:1,above=loc>5?-1:1
      let u=x,v=y
      if(loc<2)v+=direction*dy
      else if(loc<4)u+=direction*(width*.5+dist+ring*10)
-     else{u+=direction*(width*.5+dist*.6);v+=above*dy}
+     else if(loc<8){u+=direction*(width*.5+dist*.6);v+=above*dy}
+     else{u+=direction*(width*.34);v+=(loc<10?1:-1)*dy}
      const xx=clamp(u,9+width/2,W-width/2-9)
      const box=[xx-width/2-4,v-hh,xx+width/2+4,v+hh]
      if(box[1]<topY||box[3]>bottomY||blocked(...box))continue
      const align=(xx-x)*(x-mx)+(v-y)*(y-my)
-     const score=ring*100+Math.abs(xx-u)*.9+(align<0?22:0)+(loc<2?0:loc<4?6:11)
+     // Prefer labels that sit closest to their own star.
+     const distance=([a,b])=>Math.hypot(a-clamp(a,box[0],box[2]),b-clamp(b,box[1],box[3]))
+     const conflict=k>0&&wide&&current.some(p=>p.k!==k&&distance(anchors[p.k])+4<distance([x,y]))
+     const score=ring*100+Math.abs(xx-u)*.9+(align<0?22:0)+(loc<2?0:loc<4?6:loc<8?11:13)+(conflict?80:0)
      if(score<cost){cost=score;b={xx,v,box,ring}}
     }
     if(b)break
    }
    if(!b)continue
    const {xx,v,box,ring}=b
-   if(k>0&&(ring||Math.abs(xx-x)>width*.5+46)){
+   if(k>0&&(ring||Math.abs(xx-x)>width*.5+46||wide&&Math.abs(xx-x)>20)){
     const ax=clamp(x,box[0]+3,box[2]-3),ay=clamp(y,box[1],box[3])
     let r=Math.max(.001,Math.hypot(ax-x,ay-y))
-    g.beginPath();g.moveTo(x+(ax-x)*15/r,y+(ay-y)*15/r);g.lineTo(ax,ay)
-    g.strokeStyle=col;g.globalAlpha=.45*opacity;g.lineWidth=.8;g.stroke()
+    g.beginPath();g.moveTo(x+(ax-x)*Math.min(.85,9/r),y+(ay-y)*Math.min(.85,9/r));g.lineTo(ax,ay)
+    g.strokeStyle=col;g.globalAlpha=.62*opacity;g.lineWidth=.9;g.stroke()
    }
-   g.globalAlpha=opacity*(k<0&&active&&active!==-k?.62:lit?1:neighbours.has(k)?.82:.56)
+   g.globalAlpha=k<0&&active?(modhover===-k?.96:.69):opacity*(lit?1:neighbours.has(k)?.84:.59)
    g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=5;g.strokeStyle=paper
-   g.strokeText(label,xx,v);g.fillStyle=k<0||focus&&lit?col:ink;g.fillText(label,xx,v)
+   g.strokeText(label,xx,v);g.fillStyle=k<0&&active?muted:k<0||wide&&active||focus&&lit?col:ink;g.fillText(label,xx,v)
    occupied.push(box)
    labels.push({l:box[0],up:box[1],r:box[2],bt:box[3],ref:k,text:label})
    break
@@ -2542,7 +2613,7 @@ function drawLabels(focus,neighbours,opacity){
  g.globalAlpha=1
 }
 let panels=['card','search','help'];
-const hiding=()=>{for(let name of panels)$(name).hidden=true;$('hint').hidden=true;hover=modhover=0};
+const hiding=()=>{for(let name of panels)$(name).hidden=true;$('hint').hidden=true;hover=modhover=starChosen=0};
 const goLink=(k,w)=>'<button class="edge" data-k="'+k+'" style="--b:'+co(k)+'"><small>'+id(k)+'</small><span>'+point(k)+(w?'<i>'+w+'</i>':'')+'</span></button>';
 function card(k){
  hiding();let m=mod(mi(k)),p=K[k],ar=E.filter(e=>related(k,e)).sort((a,b)=>b.group-a.group);
@@ -2552,7 +2623,7 @@ function card(k){
 }
 function panel(title,block){return '<div class="top"><strong>'+title+'</strong><button data-close aria-label="Close">'+icon('close')+'</button></div>'+block}
 function recap(){
- if(selected||segment){selected=segment=0;wide=false;paint();fit(false,true);hash()}hiding();let m=mod(active);
+ if(selected||segment){const restore=!!selected;selected=segment=0;paint();if(restore)fit(false,true);hash()}hiding();let m=mod(active);
  $('card').innerHTML=panel(words('What can I explain now?','这节课我能讲清什么？'),'<div class="section">'+pad(m.i)+'  ·  '+topic(m.i)+'</div>'+m.points.map(p=>goLink(p.k,words(p.ce,p.cz))).join(''));$('card').hidden=false;$('card').scrollTop=0;need()
 }
 function help(){
@@ -2560,12 +2631,12 @@ function help(){
  const hh=cn?[
   ['拖动与缩放','拖动星点移动它，拖动空白平移整片星空。滚轮或双指缩放。按住 Shift 拖动可旋转。'],
   ['逐讲切换','选择底部章节，或用键盘左右键。用「分段」依次点亮每段的 1 至 2 个知识点。'],
-  ['跨章联系','选中一颗星即可读到它与其他知识点的联系。选择「全图」查看 11 组星座，指向单个星座可追踪跨章联系。'],
+  ['跨章联系','切换章节时，全图上的亮星是本讲的知识点，浅色线通向其他章节。点亮星查看联系，点灰色星群切换章节。'],
   ['复位','按 Esc 返回，Home 查看全图，R 回顾本讲。右侧定位按钮还原星点位置。']
  ]:[
   ['Drag and zoom','Drag a star to move it. Drag the sky to pan, scroll or pinch to zoom, and Shift-drag to rotate.'],
   ['Follow a lecture','Choose a module below or use the arrow keys. Step through the lecture to highlight one or two concepts at a time.'],
-  ['Trace connections','Select a star to explore related ideas. In the full map, hover over a constellation to trace links to other modules.'],
+  ['Trace connections','Bright stars mark this module. Faint lines connect it to other modules. Select a bright star for details or a dim constellation to switch modules.'],
   ['Return to the map','Press Escape to go back, Home for all modules or R for review. Use the reset button to restore star positions.']
  ]
  $('help').innerHTML=panel(words('Course map','星图操作'),'<div id="helptext">'+hh.map(([a,b])=>'<div><strong>'+a+'</strong><span>'+b+'</span></div>').join('')+'</div>')
@@ -2580,7 +2651,8 @@ function search(){
 }
 function paint(){
  $('guide').hidden=!!selected&&!preview
- $('guide').innerHTML=words(preview?'Drag a star · Switch modules below':wide?'Choose a constellation to explore':'Drag a star  ·  Select a concept  ·  Scroll or pinch to zoom',preview?'拖动星点 · 用下方箭头切换章节':wide?'选择一组星座进入本讲':'拖动星点 · 点选知识点 · 滚轮或双指缩放')
+ $('guide').innerHTML=words(preview?'Drag a star · Switch modules below':wide?(active?'Drag a star  ·  Select a bright star for details  ·  Select a dim cluster to switch modules':'Choose a constellation to explore'):'Drag a star  ·  Select a concept  ·  Scroll or pinch to zoom',preview?'拖动星点 · 用下方箭头切换章节':wide?(active?'拖动星点 · 点亮星看详情 · 点浅色星群切章':'选择一组星座进入本讲'):'拖动星点 · 点选知识点 · 滚轮或双指缩放')
+ if(mobile&&!preview&&active&&wide)$('guide').textContent=words('Tap a concept · Drag a star · Tap a cluster to switch','点知识点看详情 · 拖动星点 · 点星群切章')
  if(preview){
   const addr='./#'+(cn?'zh-':'')+'m'+active
   $('preview-title').textContent=pad(active)+'　'+topic(active)+' ↗'
@@ -2593,6 +2665,7 @@ function paint(){
   need();return
  }
 
+ conceptIndex()
  let m=mod(active);
  document.documentElement.lang=cn?'zh-CN':'en';
  document.documentElement.style.setProperty('--ac',m?m.color:accent);
@@ -2610,7 +2683,7 @@ function paint(){
  $('tools').insertAdjacentHTML('beforeend',light)
  $('light').onclick=()=>{theme(!dark);try{localStorage.setItem('econSky',dark?'1':'0')}catch{}paint();if(selected)card(selected)}
  $('lesson').innerHTML=m?'<b>'+words(m.n+' concepts',m.n+' 个知识点')+'</b><span>'+words(m.ce,m.cz)+'</span>':'<span>'+(mobile?words('Drag to move · Pinch to zoom','拖动平移 · 双指缩放'):words('Drag to move　 ·　 Scroll to zoom　 ·　 Select a star to explore','拖动平移　 ·　 滚轮缩放　 ·　 点击亮星查看知识点'))+'</span>';
- $('focus').innerHTML=m?(wide?icon('plus')+words('Focus','放大本讲'):icon('orbit')+words('Full map','全图')):'';
+ $('focus').innerHTML=m?(wide?icon('plus')+words('Zoom in','放大本讲'):icon('orbit')+words('Full map','全图')):'';
  $('focus').onclick=()=>select(active,false,!wide);
  $('stepBy').innerHTML=m?(segment?segment+' / '+m.b:words('Step through','分段'))+icon('next'):'';
  $('stepBy').onclick=stepBy;
@@ -2621,34 +2694,44 @@ function paint(){
  $('lang').onclick=()=>{cn=!cn;paint();if(selected)card(selected);else hiding();hash();resize()};
  $('prev').onclick=()=>select(active-1);$('next').onclick=()=>select(active+1);$('toggle').onclick=()=>active?recap():select(1);
  $('plus').onclick=()=>zoom(1.3);$('minus').onclick=()=>zoom(1/1.3);
- $('orbit').onclick=()=>fly({...cam,a:cam.a>.53?0:cam.a+.32,b:cam.a>.53?0:cam.b+.115},540);
- $('home').onclick=()=>{P.forEach((p,i)=>p.pos=[...orig[i]]);segment=0;selected=0;hiding();wide=!active;paint();fit(false,true);hash()};
+ $('orbit').onclick=()=>{manualCamera=true;fly({...cam,a:cam.a>.53?0:cam.a+.32,b:cam.a>.53?0:cam.b+.115},540)};
+ $('home').onclick=()=>{P.forEach((p,i)=>p.pos=[...orig[i]]);segment=0;selected=0;hiding();wide=true;paint();fit(false,true);hash()};
  $('materials').onclick=library;$('look').onclick=search;$('info').onclick=help;
  $('full').onclick=async()=>{try{if(document.fullscreenElement||document.webkitFullscreenElement)await (document.exitFullscreen||document.webkitExitFullscreen).call(document);else await (document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen).call(document.documentElement)}catch{help()}};
  document.title='ECON 7095 · '+$('heading').textContent+' · '+subtitle;
  need()
 }
 function stepBy(){
- if(!active)return select(1);
- hiding();selected=0;wide=false;
- if(++segment>mod(active).b){segment=0;paint();fit();hash();return recap()}
- paint();fit(false,true);hash()
+ if(!active)return select(1)
+ const restore=!!selected
+ hiding();selected=0
+ if(++segment>mod(active).b){segment=0;paint();if(restore||!wide)fit(false,true);hash();return recap()}
+ paint();if(restore||!wide)fit(false,true);hash();need()
 }
-function hash(){if(preview)return;const h='#'+(cn?'zh-':'')+(selected?'p'+selected:'m'+active+(active&&wide?'-wide':''));if(h!==location.hash)history.replaceState(null,'',h)}
-function select(i,quick=false,all=false){
- prevGroup=active;
- segment=0;i=clamp(+i,0,11);hiding();active=i;selected=0;wide=!active||all;paint();fit(quick,true);hash()
+function hash(){
+ if(preview)return
+ const h='#'+(cn?'zh-':'')+(selected?'p'+selected:'m'+active+(active&&!wide?'-focus':''))
+ if(h!==location.hash)history.replaceState(null,'',h)
+}
+function select(i,quick=false,all=true){
+ prevGroup=active
+ const keepView=wide&&all&&!quick&&!selected&&!manualCamera
+ segment=0;i=clamp(+i,0,11);hiding();active=i;selected=0;wide=!i||all
+ highlight(i,quick);paint()
+ if(!keepView)fit(quick,true)
+ hash()
 }
 function choose(k,quick=false){
  if(!K[k])return
  if(preview){window.top.location.href=new URL('./#'+(cn?'zh-':'')+'p'+k,location.href).href;return}
- prevGroup=active;
- segment=0;active=mi(k);selected=k;wide=false;paint();card(k);fit(quick,true);hash()
+ prevGroup=active
+ segment=0;active=mi(k);selected=k;wide=true
+ highlight(active,quick);paint();card(k);fit(quick,true);hash()
 }
 function back(){
- if(selected){selected=0;select(active);return}
+ if(selected){select(active);return}
  if(panels.some(n=>!$(n).hidden)){hiding();need();return}
- if(active)select(0)
+ if(active)select(wide?0:active)
 }
 document.addEventListener('click',e=>{
  let a=e.target.closest('[data-m],[data-k],[data-close]');if(!a)return;
@@ -2671,14 +2754,16 @@ document.addEventListener('keydown',e=>{
 });
 function hit(x,y){
  if(y<topY-6||y>bottomY+6)return {k:0,dot:false}
- let ds=mobile?17:19,ref=0;
+ let ds=preview?8:mobile?11:14,ref=0;
  for(let p of visiblePoints){if(!coords[p.k])continue;let [u,v]=coords[p.k],d=Math.hypot(u-x,v-y);if(d<ds){ds=d;ref=p.k}}
- if(ref)return {k:wide?-mi(ref):ref,dot:!wide}
+ if(ref&&mi(ref)===active)return {k:ref,dot:true}
+ const label=labels.find(b=>x>=b.l&&x<=b.r&&y>=b.up&&y<=b.bt)
+ if(label&&(!ref||ds>6))return {k:label.ref,dot:false}
+ if(ref)return {k:ref,dot:true}
  if(wide){
-  for(let m of M){let [u,v]=positions[m.i];if(Math.hypot(x-u,y-v)<(mobile?19:30))return {k:-m.i,dot:false}}
+  for(let m of M){if(m.i===active)continue;let [u,v]=positions[m.i];if(Math.hypot(x-u,y-v)<(mobile?19:30))return {k:-m.i,dot:false}}
  }
- let b=labels.find(b=>x>=b.l&&x<=b.r&&y>=b.up&&y<=b.bt);
- return {k:b?b.ref:0,dot:false}
+ return {k:0,dot:false}
 }
 let pointer=null,fingers=new Map(),dist=0;
 canvas.oncontextmenu=e=>e.preventDefault();
@@ -2696,23 +2781,23 @@ canvas.onpointermove=e=>{
  if(fingers.size>1){let [a,b]=[...fingers.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(dist>5)zoom(d/dist,(a[0]+b[0])/2,(a[1]+b[1])/2);dist=d;return}
  if(pointer){let p=pointer,dx=x-p.x,dy=y-p.y;if(!p.m&&Math.hypot(dx,dy)<4)return;p.m=true;
  let sx=dx/(scale*cam.z),sy=dy/(scale*cam.z);
- if(p.rot){
+ if(p.rot){manualCamera=true;
  let q=selected?by(selected):active?mod(active).points.reduce((s,p)=>s.map((v,j)=>v+p.pos[j]/mod(active).n),[0,0,0]):[0,0,0],a0=turn(q,p.c);
  cam.a=clamp(p.c.a+dx*.006,-1.3,1.3);cam.b=clamp(p.c.b-dy*.006,-1.15,1.15);
  let a1=turn(q);cam.x=p.c.x+a1[0]-a0[0];cam.y=p.c.y+a1[1]-a0[1]
  }else if(p.k>0){
  if(portrait)[sx,sy]=[sy,-sx];let ca=Math.cos(cam.a),sa=Math.sin(cam.a),cb=Math.cos(cam.b),sb=Math.sin(cam.b);
  K[p.k].pos=[p.p[0]+ca*sx+sa*sb*sy,p.p[1]+cb*sy,p.p[2]+sa*sx-ca*sb*sy];hover=p.k
- }else{cam.x=p.c.x-sx;cam.y=p.c.y-sy;hover=modhover=0}
+ }else{manualCamera=true;cam.x=p.c.x-sx;cam.y=p.c.y-sy;hover=modhover=0}
  need();return}
  if(e.pointerType!=='mouse'||anim)return;
  let r=hit(x,y),v=r.k;
  canvas.style.cursor=v?'pointer':'grab';
  if(v===starChosen&&v||starChosen&&Math.hypot(x-(canvas.hx||0),y-(canvas.hy||0))<8)return;
  starChosen=v;canvas.hx=x;canvas.hy=y;
- hover=v>0?v:0;modhover=v<0?-v:0;
- $('hint').hidden=!v||preview||v>0&&!mobile||v<0;
- if(v){$('hint').textContent=v>0?id(v)+'   '+point(v):words('Open module ','进入第 ')+pad(-v)+words('',' 讲');
+ hover=v>0&&mi(v)===active?v:0;modhover=v<0?-v:v>0&&mi(v)!==active?mi(v):0;
+ $('hint').hidden=!v||preview||!modhover;
+ if(v){$('hint').textContent=modhover?pad(modhover)+'  '+words(names[modhover],mod(modhover).cn):'';
  $('hint').style.left=Math.max(5,Math.min(W-$('hint').offsetWidth-12,x+17))+'px';$('hint').style.top=(y+42>H?y-50:y+20)+'px'}
  need()
 };
@@ -2721,7 +2806,7 @@ canvas.onpointerleave=()=>{if(!pointer)leave()};
 canvas.onpointercancel=()=>{pointer=null;fingers.clear();leave()};
 canvas.onpointerup=e=>{
  touchTime=performance.now();fingers.delete(e.pointerId);let q=pointer;pointer=null;leave();canvas.style.cursor='grab';
- if(q&&!q.m&&!q.rot){if(q.k>0)choose(q.k);else if(q.k<0)select(-q.k);else if(selected||panels.some(n=>!$(n).hidden))back()}
+ if(q&&!q.m&&!q.rot){if(q.k>0&&mi(q.k)===active)choose(q.k);else if(q.k)select(q.k<0?-q.k:mi(q.k));else if(selected||panels.some(n=>!$(n).hidden))back()}
 };
 function initial(){
  const q=location.hash.match(/^#(zh-)?([mp])(\d+)(-focus|-wide)?$/)
@@ -2729,7 +2814,7 @@ function initial(){
  if(q&&q[2]==='p'&&K[+q[3]]&&!preview)return choose(+q[3],true)
  const hk=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Hong_Kong',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())
  let i=q&&q[2]==='m'?+q[3]:M.find(m=>m.date===hk)?.i||1
- select(preview&&!i?1:i,true,q?.[4]==='-wide')
+ select(preview&&!i?1:i,true,q?.[4]!=='-focus')
 }
 function resources(node){
  return materials.filter(c=>!node||mi(node)===c.number).map(c=>{
@@ -2774,12 +2859,12 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-film]');if
 
 addEventListener('hashchange',initial);addEventListener('resize',()=>{resize();paint();if(selected)card(selected);resize()})
 resize();initial();resize()
-if(!motion.matches&&!wide&&!selected){
+if(!motion.matches&&!selected){
  const target={...cam}
- cam={...target,z:target.z*.62,x:target.x+18}
+ cam={...target,z:target.z*.94}
  fly(target,preview?750:960)
 }
-document.fonts.ready.then(()=>{if(!pointer){boundaries();need()}})
+document.fonts.ready.then(()=>{if(!pointer){need()}})
 requestAnimationFrame(loop)
 const params=new URLSearchParams(location.search)
 if(params.has('watch'))playFilm(params.get('watch'),Number(params.get('t'))||0)

@@ -95,3 +95,15 @@ h1{max-width:100%;font-size:clamp(21px,5.4vw,29px);margin:13px 0 5px}#sub{font-s
 
 @media(min-width:951px) and (max-width:1350px){.stop span{font-size:11px}}
 @media(max-width:1120px){.stop span{display:none}:root{--dock:56px}}
+
+:root{--index-height:118px}
+#concept-index:not([hidden]){display:grid;position:fixed;left:var(--gutter);right:var(--gutter);bottom:calc(var(--dock) + 77px);height:var(--index-height);align-content:center;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 9px;border-top:1px solid var(--line)}
+#concept-index button{display:flex;align-items:center;text-align:left;gap:6px;font-size:clamp(11px,3.08vw,13px);line-height:1.13;min-height:27px}
+#concept-index b{display:grid;place-items:center;border-radius:50%;width:16px;height:16px;flex:none;background:var(--ac);color:var(--paper);font-size:10px}
+#concept-index.in-step button:not(.current){color:var(--muted)}
+#concept-index.in-step button:not(.current) b{background:var(--surface);color:var(--muted)}
+#concept-index button.current{color:var(--ac);font-weight:700}
+@media(max-height:720px){:root{--index-height:102px}#concept-index button{min-height:24px;font-size:10.7px;gap:4px}}
+@media(min-width:761px) and (max-width:1150px){#sub span:not(:only-child){font-size:11.5px}#sub strong{white-space:normal}}
+@media(max-width:760px) and (orientation:portrait){#tools{top:42%}}
+@media(max-height:540px){#guide{display:none}#tools{display:none}}
