@@ -2931,6 +2931,33 @@ function library(){
 }
 let playing
 const video=$('film'),viewer=$('watch'),jump=$('chapter')
+// Keep the English track available in native fullscreen. In the page player
+// the same timed cues occupy a line below the picture, clear of map labels.
+const captionLine=$('caption-line'),ccButton=$('cc')
+let captionsOn=true,nativeFull=false
+function displayCues(){
+ const track=video.textTracks[0]
+ const outside=captionsOn&&track?.mode==='hidden'&&!nativeFull
+ captionLine.hidden=!outside
+ const cue=outside?Array.from(track.activeCues||[]).map(c=>c.text).join(' ').replace(/\\s+/g,' '):''
+ if(captionLine.textContent!==cue)captionLine.textContent=cue
+ ccButton.setAttribute('aria-pressed',String(captionsOn))
+}
+function captionMode(){
+ const track=video.textTracks[0]
+ if(track)track.mode=captionsOn?(nativeFull?'showing':'hidden'):'disabled'
+ displayCues()
+}
+ccButton.onclick=()=>{captionsOn=!captionsOn;captionMode()}
+video.textTracks.addEventListener('change',()=>{
+ const track=video.textTracks[0]
+ if(track&&track.cues)captionsOn=track.mode!=='disabled'
+ displayCues()
+})
+document.addEventListener('fullscreenchange',()=>{nativeFull=document.fullscreenElement===video;captionMode()})
+video.addEventListener('webkitbeginfullscreen',()=>{nativeFull=true;captionMode()})
+video.addEventListener('webkitendfullscreen',()=>{nativeFull=false;captionMode()})
+video.addEventListener('seeked',displayCues)
 function playFilm(id,t=0,auto=false){
  const c=materials.find(c=>c.lessons.some(l=>l.id===id))
  if(!c)return
@@ -2942,11 +2969,15 @@ function playFilm(id,t=0,auto=false){
  history.replaceState(null,'',url)
  if(playing!==l){
   playing=l;video.poster=l.poster||'';video.src=l.src
-  video.innerHTML='<track kind="captions" label="English" srclang="en" src="'+l.cc+'" default>'
-  video.preload='metadata';video.load()
+  video.innerHTML='<track kind="captions" label="English" srclang="en" src="'+l.cc+'">'
+  const captions=video.querySelector('track')
+  captions.addEventListener('load',displayCues)
+  captions.track.addEventListener('cuechange',displayCues)
+  video.preload='metadata';video.load();captionMode()
  }
  jump.replaceChildren(...l.cues.map(([s,n],i)=>new Option(pad(Math.floor(s/60))+':'+pad(Math.floor(s)%60)+'　'+n,i)))
  $('links').innerHTML='<a href="'+l.transcript+'">'+words('Transcript','讲稿')+'</a><a href="'+c.slides+'">'+words('Slides','课件')+'</a><a href="'+l.src+'" download>MP4 ↓</a>'
+ ccButton.setAttribute('aria-label',words('English captions','英文字幕'))
  viewer.showModal()
  if(t>0)video.currentTime=Math.min(t,899)
  if(auto)video.play().catch(()=>{})
