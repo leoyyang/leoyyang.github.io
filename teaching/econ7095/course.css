@@ -56,3 +56,42 @@ h1{max-width:100%;font-size:clamp(21px,5.4vw,29px);margin:13px 0 5px}#sub{font-s
 }
 @media(max-height:540px){#sub,#lesson,#tools{display:none}header{padding-top:6px}h1{font-size:19px;margin:6px 0;max-width:66vw}.twobtn button{min-height:30px}#bottom{bottom:calc(var(--dock) + 2px)}:root{--dock:36px}.panel{max-height:70dvh;top:10vh;bottom:auto}video{max-height:55dvh}.stop span{display:none}}
 @media(max-width:360px){#backlink{font-size:0}#backlink:before{content:"←";font-size:17px}#materials{font-size:11px}#actions{gap:3px}}
+
+#guide{position:fixed;z-index:1;bottom:calc(var(--dock) + 70px);left:50%;transform:translateX(-50%);pointer-events:none;color:var(--muted);text-align:center;font-size:12px;letter-spacing:.01em;white-space:nowrap}
+#guide[hidden],#preview-nav{display:none}
+#guide svg{width:15px;height:15px;vertical-align:middle;margin-right:7px}
+#bottom{min-height:40px}
+#tools{background:color-mix(in srgb,var(--surface) 85%,transparent)}
+#tools button{width:38px;height:38px}
+.stop{transition:color .15s}
+.stop.on i{height:4px}
+.stop.on b{font-weight:700}
+#dock .step{color:var(--accent);width:32px}
+#dock .step:disabled{color:var(--muted)}
+#tools #light{border-top:1px solid var(--line);border-radius:0;margin-top:2px}
+#sub:not(.overview) strong{font-size:15px}
+.panel{z-index:2}
+#hint{z-index:3}
+@media(max-width:760px){
+ #tools button{width:30px;height:34px}
+ #guide{font-size:11px;bottom:calc(var(--dock) + 55px)}
+ #sub:not(.overview) strong{font-size:13px;overflow:hidden;text-overflow:ellipsis}
+ #sub:not(.overview){display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #bottom{gap:7px}
+ .twobtn{gap:5px}.twobtn button{padding:0 10px}
+}
+@media(max-width:365px){.twobtn button{font-size:11px;padding:0 7px}.twobtn button svg{width:14px}}
+@media(max-height:540px){#guide{display:none}#bottom{min-height:30px}}
+.preview header,.preview #tools,.preview #dock,.preview #bottom,.preview .panel,.preview #hint{display:none}
+.preview body{background:var(--surface)}
+.preview #space{height:calc(100dvh - 73px);touch-action:pan-y}
+.preview #preview-nav{position:fixed;display:flex;justify-content:center;align-items:center;inset:auto 0 14px;gap:10px}
+.preview #preview-nav button{width:36px;height:36px;display:grid;place-items:center;color:var(--accent);background:var(--card);border-radius:100%;font-size:21px;line-height:1}
+.preview #preview-nav button:hover{color:var(--card);background:var(--accent)}
+.preview #preview-title{text-align:center;min-width:min(48vw,186px);font-weight:700;font-size:13px;color:var(--ink)}
+.preview #guide{display:block;bottom:54px;font-size:11px;letter-spacing:.015em}
+.preview #guide svg{width:14px}
+@media(pointer:coarse){.preview #space{touch-action:none}}
+
+@media(min-width:951px) and (max-width:1350px){.stop span{font-size:11px}}
+@media(max-width:1120px){.stop span{display:none}:root{--dock:56px}}
