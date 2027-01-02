@@ -2939,7 +2939,7 @@ function displayCues(){
  const track=video.textTracks[0]
  const outside=captionsOn&&track?.mode==='hidden'&&!nativeFull
  captionLine.hidden=!outside
- const cue=outside?Array.from(track.activeCues||[]).map(c=>c.text).join(' ').replace(/\\s+/g,' '):''
+ const cue=outside?Array.from(track.activeCues||[]).map(c=>c.text).join(' ').replace(/\s+/g,' '):''
  if(captionLine.textContent!==cue)captionLine.textContent=cue
  ccButton.setAttribute('aria-pressed',String(captionsOn))
 }
@@ -2976,7 +2976,7 @@ function playFilm(id,t=0,auto=false){
   video.preload='metadata';video.load();captionMode()
  }
  jump.replaceChildren(...l.cues.map(([s,n],i)=>new Option(pad(Math.floor(s/60))+':'+pad(Math.floor(s)%60)+'　'+n,i)))
- $('links').innerHTML='<a href="'+l.transcript+'">'+words('Transcript','讲稿')+'</a><a href="'+c.slides+'">'+words('Slides','课件')+'</a><a href="'+l.src+'" download>MP4 ↓</a>'
+ $('links').innerHTML='<a href="'+l.transcript+'">'+words('Transcript','讲稿')+'</a><a href="'+c.slides+'">'+words('Slides','课件')+'</a><a href="'+(l.download||l.src)+'" download>'+(l.download?words('MP4 with captions ↓','含英文字幕的 MP4 ↓'):'MP4 ↓')+'</a>'
  ccButton.setAttribute('aria-label',words('English captions','英文字幕'))
  viewer.showModal()
  if(t>0)video.currentTime=Math.min(t,899)
